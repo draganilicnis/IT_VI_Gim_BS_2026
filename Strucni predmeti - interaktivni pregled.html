@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="sr-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stručni predmeti po razredima – interaktivni pregled</title>
+<style>
+:root{--ink:#1c2230;--muted:#5f6878;--line:#e2e5eb;--bg:#f5f6f8;--card:#fff;--accent:#1f5fae;--accent-soft:#e8f0fa;--shadow:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.05)}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:25px;margin:0 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 6px}
+details.about{color:var(--muted);font-size:13.5px;margin:0 0 18px;max-width:900px}
+details.about summary{cursor:pointer;color:var(--accent)}
+[role=tablist]{display:flex;gap:4px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;padding-top:6px}
+[role=tab]{font:inherit;font-weight:650;border:0;background:none;padding:10px 18px 9px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;text-align:left}
+[role=tab] small{display:block;font-weight:400;font-size:12px}
+[role=tab][aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+[role=tab]:hover{color:var(--ink)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.summary{display:flex;gap:28px;margin:18px 0 6px;color:var(--muted);font-size:14px}
+.summary b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 10px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card h2{font-size:18px;margin:0;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.pill{font-size:12.5px;padding:2px 10px;border-radius:20px;background:#eef0f3;color:var(--muted)}
+.pill.lang{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.bar{display:flex;height:26px;border-radius:7px;overflow:hidden;gap:2px;background:var(--line)}
+.seg{border:0;padding:0;cursor:pointer;min-width:6px;transition:filter .15s,transform .15s;position:relative}
+.seg:hover,.seg.hl{filter:brightness(1.12) saturate(1.1)}
+.seg.active{outline:2px solid var(--ink);outline-offset:-2px}
+.barlbl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:4px 0 8px}
+.themes{list-style:none;margin:0;padding:0}
+.themes li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;width:100%;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:14px}
+.themes li button:hover,.themes li button.hl{background:#f1f4f8}
+.themes li button.active{background:var(--accent-soft)}
+.themes li button:focus-visible{outline:2px solid var(--accent)}
+.dot{width:12px;height:12px;border-radius:3px}
+.hrs{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;white-space:nowrap}
+.note{font-size:12.5px;color:var(--muted);margin:6px 8px 4px}
+/* panel */
+.scrim{position:fixed;inset:0;background:rgba(15,20,30,.25);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:#fff;z-index:21;box-shadow:-8px 0 30px rgba(15,20,30,.15);transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column}
+aside.on{transform:none}
+.ph{padding:20px 22px 14px;border-bottom:1px solid var(--line);position:relative}
+.ph .crumb{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.ph h3{margin:0;font-size:20px;line-height:1.3;padding-right:36px}
+.ph .colorbar{height:5px;border-radius:3px;margin-top:12px}
+.close{position:absolute;top:14px;right:14px;border:0;background:#f1f3f6;width:32px;height:32px;border-radius:8px;font-size:18px;cursor:pointer;color:var(--muted)}
+.pb{padding:16px 22px;overflow:auto;flex:1}
+.stat{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.stat b{font-size:30px;font-variant-numeric:tabular-nums}
+.share{font-size:13px;color:var(--muted);margin-bottom:16px}
+.pb h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:16px 0 6px}
+.pb ul{margin:0;padding-left:18px}
+.pb li{margin:3px 0}
+.sw{background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.sw.free{color:var(--muted);font-style:italic}
+.pf{display:flex;justify-content:space-between;padding:12px 22px;border-top:1px solid var(--line)}
+.pf button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.pf button:disabled{opacity:.4;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search input{width:100%;font:inherit;padding:8px 32px 8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.search input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.search .x{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:17px;color:var(--muted);cursor:pointer;display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chips .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:3px 11px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:#b9c3d2}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.free[aria-pressed=false]{font-style:italic;color:var(--muted)}
+[role=tab] .cnt{display:inline-block;min-width:20px;text-align:center;margin-left:6px;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;vertical-align:1px}
+[role=tab] .cnt.zero{background:#cfd4dc}
+.filtering .card.nohit{opacity:.38}
+.filtering .themes li.nohit button{opacity:.35}
+.filtering .seg.nohit{opacity:.18}
+.filtering .themes li.hit button{background:#fff7d6}
+.filtering .themes li.hit button.active{background:var(--accent-soft)}
+.status{font-size:13px;color:var(--muted);margin:-6px 0 12px;min-height:1em}
+.status button{font:inherit;border:0;background:none;color:var(--accent);cursor:pointer;padding:0;text-decoration:underline}
+mark{background:#ffe58a;color:inherit;border-radius:2px;padding:0 1px}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.summary{gap:18px}}
+</style></head><body><div class="wrap">
+<h1>Stručni predmeti po razredima</h1>
+<p class="sub">Gimnazija za učenike sa posebnim sposobnostima za računarstvo i informatiku</p>
+<details class="about"><summary>O izvoru podataka</summary><p id="intro"></p></details>
+<div class="tools"><div class="search"><input id="q" type="search" placeholder="Pretraga: npr. rekurzija, SQL, grafovi…" aria-label="Pretraga tema i podtema"><button class="x" id="qx" aria-label="Obriši pretragu">×</button></div>
+<div class="chips" id="chips" role="group" aria-label="Filter po jeziku i softveru"></div></div>
+<p class="status" id="status" aria-live="polite"></p>
+<div role="tablist" aria-label="Razredi" id="tabs"></div>
+<div id="panel"></div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside id="drawer" aria-hidden="true" role="dialog" aria-labelledby="dTitle">
+  <div class="ph"><div class="crumb" id="dCrumb"></div><h3 id="dTitle"></h3><div class="colorbar" id="dColor"></div>
+  <button class="close" id="dClose" aria-label="Zatvori">×</button></div>
+  <div class="pb" id="dBody"></div>
+  <div class="pf"><button id="dPrev">← Prethodna tema</button><button id="dNext">Sledeća tema →</button></div>
+</aside>
+<script>
+const DATA={"intro": "Teme i podteme su preuzete iz kolone „Tema i ključni pojmovi sadržaja programa” Programa nastave i učenja gimnazije za učenike sa posebnim sposobnostima za računarstvo i informatiku (2023). Okvirni broj časova je iz uputstva za ostvarivanje programa svakog predmeta; program navodi da je raspodela orijentaciona i da je nastavnik može prilagoditi. Zbir časova po temama može malo odstupati od godišnjeg fonda predmeta. U koloni „Predloženi softver” su programi i jezici koje uputstvo navodi kao primere; gde uputstvo ništa ne navodi, piše „Po izboru nastavnika”.", "grades": [{"name": "I razred", "subjects": [{"name": "Primena računara", "lang": "", "fond": "godišnje 74 + 37 časova", "note": "", "themes": [{"t": "Informaciono-komunikacione tehnologije u savremenom društvu", "hLabel": "20", "h": 20, "sub": ["IKT u svakodnevnom okruženju", "Osnovni pojmovi informatike i računarstva", "Razvoj IKT", "Računarske mreže (lokalne mreže i internet)", "Servisi interneta", "Društveni aspekti IKT (zdravlje, intelektualna svojina, bezbednost i privatnost)"], "sw": "Po izboru nastavnika"}, {"t": "Organizacija podataka i prilagođavanje radnog okruženja", "hLabel": "10", "h": 10, "sub": ["Elementi grafičko-korisničkog interfejsa", "Podešavanja operativnog sistema", "Instaliranje i uklanjanje programa", "Rad sa dokumentima i sistemom datoteka", "Zaštita računara i informacija"], "sw": "Po izboru nastavnika"}, {"t": "Kreiranje i uređivanje digitalnih dokumenata", "hLabel": "30", "h": 30, "sub": ["Tekst-editori, jezici za obeležavanje i tekst-procesori", "Unos, uređivanje i formatiranje teksta", "Liste, tabele, slike, formule", "Stilovi i generisanje sadržaja", "Alatke tekst-procesora (pravopis, reference, indeks, cirkularna pisma)", "Šabloni", "Štampanje i izvoz u PDF", "Slajd-prezentacije (master slajd, animacije, interaktivne prezentacije)"], "sw": "Po izboru nastavnika"}, {"t": "Programi za tabelarna izračunavanja", "hLabel": "24", "h": 24, "sub": ["Struktura dokumenta, tipovi podataka, opseg, formule", "Formatiranje", "Apsolutno i relativno adresiranje", "Funkcije i složenije formule", "Automatski unos", "Vizuelizacija", "Sortiranje i filtriranje", "Više tabela i funkcije za pretraživanje i reference", "Pivot-tabele", "Štampanje i PDF"], "sw": "npr. MS Excel, Apache OpenOffice Calc"}, {"t": "Primena obrade podataka", "hLabel": "24", "h": 24, "sub": ["Otvoreni podaci i njihovi formati", "Građanska prava i obrada podataka", "Prikupljanje i analiza podataka (veliki podaci, baze podataka, informacioni sistemi)", "Portali otvorenih podataka", "Vizuelizacija i infografici"], "sw": "Po izboru nastavnika"}]}, {"name": "Programiranje", "lang": "C++", "fond": "godišnje 111 + 74 časa", "note": "", "themes": [{"t": "Pojam i primeri algoritma", "hLabel": "5", "h": 5, "sub": ["Pojam i primeri algoritama", "Načini opisa algoritama", "Okruženja za učenje programiranja (npr. blokovsko programiranje)"], "sw": "Blokovska okruženja: Scratch, Blockly, code.org, Alice, Greenfoot, Karel, Logo, Flowgorithm"}, {"t": "Osnovni koncepti programskih jezika i okruženja za razvoj programa", "hLabel": "20", "h": 20, "sub": ["Sintaksa i semantika (izrazi, tipovi, naredbe, potprogrami)", "Interfejs programa (KLI, GKI)", "Integrisana razvojna okruženja", "Izgradnja programa", "Debagovanje"], "sw": "Na početku moguće Python; zatim statički tipiziran jezik (npr. C++, C#, Java, C, Pascal)"}, {"t": "Osnovni algoritmi linijske i razgranate strukture", "hLabel": "30", "h": 30, "sub": ["Aritmetičke formule", "Celobrojna aritmetika", "Grananje, relacijski i logički izrazi", "Ugnežđeno grananje"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, C, Pascal)"}, {"t": "Osnovni algoritmi cikličke strukture", "hLabel": "35", "h": 35, "sub": ["Linearna obrada serija podataka (statistike, filtriranje, preslikavanje, pretraga)", "Ugnežđene petlje"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, C, Pascal)"}, {"t": "Detaljni pregled osnovnih tipova podataka", "hLabel": "10", "h": 10, "sub": ["Brojevni tipovi", "Konverzije tipova", "Karakterski tip", "Niske"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, C, Pascal)"}, {"t": "Nizovi, niske i osnovni algoritmi za rad sa njima", "hLabel": "35", "h": 35, "sub": ["Jednodimenzioni nizovi", "Niske", "Statistike nad nizovima", "Transformacije (umetanje, izbacivanje, filtriranje, sortiranje)", "Asocijativni nizovi", "Nizovi kao predstava polinoma, velikih brojeva, vektora"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, C, Pascal)"}, {"t": "Višedimenzionalni nizovi, matrice i algoritmi za rad sa njima", "hLabel": "20", "h": 20, "sub": ["Alokacija i indeksni pristup", "Prenos između potprograma", "Analiza i transformacija", "Odnos višedimenzionalnih nizova i funkcija"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, C, Pascal)"}, {"t": "Korisnički definisani tipovi", "hLabel": "10", "h": 10, "sub": ["Nabrojivi, intervalni i skupovni tipovi", "Strukturni i unijski tipovi", "Nizovi i matrice struktura"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, C, Pascal)"}, {"t": "Ulaz i izlaz programa", "hLabel": "10", "h": 10, "sub": ["Pristup datotekama iz programa", "Argumenti komandne linije"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, C, Pascal)"}, {"t": "Projektni zadatak", "hLabel": "10", "h": 10, "sub": ["Faze projekta od plana do predstavljanja", "Izrada u korelaciji sa drugim predmetima", "Vrednovanje rezultata"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, C, Pascal)"}]}, {"name": "Računarski sistemi", "lang": "", "fond": "godišnje 74 časa", "note": "", "themes": [{"t": "Uvod u računarske sisteme", "hLabel": "8", "h": 8, "sub": ["Pojam i vrste računarskih sistema", "Hardver", "Softver"], "sw": "Po izboru nastavnika"}, {"t": "Digitalni zapis podataka", "hLabel": "16", "h": 16, "sub": ["Digitalni i analogni zapis", "Brojevni sistemi (dekadni, binarni, heksadekadni, oktalni)", "Zapis neoznačenih, označenih i razlomljenih brojeva i operacije nad njima", "Zapis teksta, slike, zvuka i videa"], "sw": "Po izboru nastavnika"}, {"t": "Logičke osnove obrade podataka", "hLabel": "16", "h": 16, "sub": ["Bulova algebra", "Kombinatorna logička kola", "Sekvencijalna logička kola"], "sw": "Simulator logičkih kola, npr. LogiSim"}, {"t": "Osnovi arhitekture i organizacije računara", "hLabel": "14", "h": 14, "sub": ["Arhitektura i organizacija sistema", "Procesor", "Memorijska hijerarhija", "Ulazno-izlazni uređaji", "Magistrale"], "sw": "Po izboru nastavnika"}, {"t": "Asemblersko programiranje", "hLabel": "16", "h": 16, "sub": ["Asemblerski i mašinski jezici", "Skup instrukcija", "Načini adresiranja", "Mašinski stek", "Primeri programa"], "sw": "NASM u okruženju SASM (x86)"}]}]}, {"name": "II razred", "subjects": [{"name": "Primena računara", "lang": "", "fond": "godišnje 74 časa vežbi", "note": "U okviru svake teme radi se po jedan projektni zadatak.", "themes": [{"t": "Računarska grafika", "hLabel": "30", "h": 30, "sub": ["Uvod: rasterska i vektorska grafika, formati datoteka, programi i biblioteke grafike, ulazne i izlazne grafičke jedinice", "Rasterska grafika: alatke, maske, retuširanje, foto-montaža, tekst, GIF-animacija, štampanje", "Vektorska grafika: objekti i atributi, operacije nad objektima, vektorizacija, slojevi, štampanje", "Kombinovanje rasterske i vektorske grafike"], "sw": "Po izboru nastavnika"}, {"t": "Obrada audio i video zapisa pomoću računara", "hLabel": "20", "h": 20, "sub": ["Zvuk: predstavljanje u računaru, formati (wav, mp3, midi), programi za reprodukciju i obradu, osnovne operacije, konverzija", "Video: predstavljanje, formati, reprodukcija, uvoz sa uređaja, montaža, konverzija, postavljanje na internet"], "sw": "Po izboru nastavnika"}, {"t": "Veb-prezentacije", "hLabel": "24", "h": 24, "sub": ["Uvod u veb-tehnologije: funkcije interneta i veba, osnove HTML-a, uvod u CSS", "Gotova rešenja (CMS): pojam i osobine, najčešći CMS portali, izrada bloga ili veb-sajta, održavanje i administracija"], "sw": "Po izboru nastavnika"}]}, {"name": "Operativni sistemi i računarske mreže", "lang": "", "fond": "godišnje 74 časa", "note": "", "themes": [{"t": "Uvod u operativne sisteme", "hLabel": "8", "h": 8, "sub": ["Osnovni koncepti", "Arhitekture operativnih sistema", "Razvoj i istorijat", "Značajni operativni sistemi"], "sw": "Primeri sistema: UNIX familija, GNU/Linux, Microsoft Windows"}, {"t": "Procesi", "hLabel": "6", "h": 6, "sub": ["Stanja procesa", "Kontrolni blok procesa", "Niti", "Redovi procesa", "Raspoređivanje procesa", "Planeri", "Višeprocesorski sistemi"], "sw": "Po izboru nastavnika"}, {"t": "Konkurentnost i sinhronizacija procesa", "hLabel": "10", "h": 10, "sub": ["Kritična sekcija", "Rešenja sa aktivnim čekanjem", "Zaštita kritične sekcije bez aktivnog čekanja"], "sw": "Po izboru nastavnika"}, {"t": "Zaglavljivanje", "hLabel": "8", "h": 8, "sub": ["Sprečavanje", "Izbegavanje", "Detekcija zaglavljivanja"], "sw": "Po izboru nastavnika"}, {"t": "Upravljanje memorijom", "hLabel": "12", "h": 12, "sub": ["Monoprogramiranje i multiprogramiranje", "Straničenje", "Segmentacija"], "sw": "Po izboru nastavnika"}, {"t": "Sistem datoteka", "hLabel": "8", "h": 8, "sub": ["Interfejs sistema datoteka", "Direktorijumi", "Zaštita i prava pristupa", "Struktura i implementacija"], "sw": "Po izboru nastavnika"}, {"t": "Upravljanje ulazno-izlaznim uređajima", "hLabel": "10", "h": 10, "sub": ["Hardverske komponente", "Interfejs uređaja", "Drajveri", "Softver nezavisan od uređaja", "Interfejs ka korisničkim procesima"], "sw": "Po izboru nastavnika"}, {"t": "Računarske mreže", "hLabel": "12", "h": 12, "sub": ["Klasifikacija mreža", "Istorija interneta", "Arhitektura mreže", "Referentni modeli OSI i TCP/IP", "Bezbednost mreža"], "sw": "Po izboru nastavnika"}]}, {"name": "Programiranje", "lang": "uporedo C++ i C#", "fond": "godišnje 185 časova: 74 teorije + 111 vežbi", "note": "", "themes": [{"t": "Analiza korektnosti algoritama", "hLabel": "10", "h": 10, "sub": ["Značaj korektnosti softvera", "Automatsko testiranje", "Specifikacija, preduslov, postuslov, invarijanta petlje"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, Python)"}, {"t": "Analiza složenosti algoritama", "hLabel": "15", "h": 15, "sub": ["Vremenska i memorijska složenost (najgori slučaj)", "Asimptotska analiza i O-notacija", "Procena potrebnog vremena i memorije"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, Python)"}, {"t": "Elementarne tehnike konstrukcije efikasnih algoritama", "hLabel": "30", "h": 30, "sub": ["Sortiranje i primene", "Binarna pretraga", "Zamena iteracije formulom", "Inkrementalnost", "Odsecanje", "Tehnika dva pokazivača", "Prefiksne sume"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, Python)"}, {"t": "Upotreba struktura podataka", "hLabel": "15", "h": 15, "sub": ["Upotreba tipa preko interfejsa", "Proširivi niz", "Stek", "Red i red sa dva kraja", "Mapa/rečnik", "Skup", "Red sa prioritetom"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, Python)"}, {"t": "Osnove rekurzije", "hLabel": "15", "h": 15, "sub": ["Rekurzija", "Jednostavne rekurzivne funkcije", "Realizacija rekurzije"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, Python)"}, {"t": "Opšte tehnike konstrukcije algoritama", "hLabel": "45", "h": 45, "sub": ["Gruba sila i iscrpna pretraga", "Pretraga sa povratkom (bektreking)", "Dinamičko programiranje", "Podeli pa vladaj (smanji pa vladaj)"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, Python)"}, {"t": "Projektni zadatak", "hLabel": "50 (20 tokom godine + 30 završni projekat)", "h": 50, "sub": ["Faze projekta od plana do predstavljanja", "Izrada u korelaciji sa drugim predmetima", "Vrednovanje rezultata"], "sw": "Izabrani programski jezik (npr. C++, C#, Java, Python)"}]}]}, {"name": "III razred", "subjects": [{"name": "Primena računara", "lang": "", "fond": "godišnje 74 časa", "note": "U okviru teme „Primena računara u raznim oblastima” radi se projektni zadatak.", "themes": [{"t": "Primena računara u matematici", "hLabel": "40", "h": 40, "sub": ["Program za matematička izračunavanja (tipovi, izrazi, funkcije, kontrola toka, skriptovi)", "Vektori i matrice, determinante, sistemi linearnih jednačina", "Crtanje grafika funkcija, krivih i površi", "Interpolacija i aproksimacija", "Numeričko rešavanje jednačina", "Deskriptivna statistika", "Verovatnoća i očekivanje", "Monte Karlo simulacije"], "sw": "Octave, Matlab, Mathematica, Scilab ili Python (NumPy, SymPy, Matplotlib)"}, {"t": "Primena računara u raznim oblastima", "hLabel": "28", "h": 28, "sub": ["Pametni gradovi i internet stvari", "Istraživanje podataka (data mining)", "Veštačka inteligencija i mašinsko učenje", "Robotika", "Mobilne tehnologije i izrada jednostavne mobilne aplikacije", "Kriptografija i zaštita podataka", "Biomedicinska informatika", "IKT u obrazovanju", "Projekat: IT inovacije i digitalni startap (preduzetništvo, biznis plan, izrada i prezentacija)"], "sw": "Za projekat: Arduino, Raspberry Pi, micro:bit ili simulator Tinkercad; ostalo po izboru nastavnika"}, {"t": "Računarstvo i društvo", "hLabel": "6", "h": 6, "sub": ["Paralelni razvoj društva i IKT", "Uticaj IKT na društvo", "Etička pitanja", "Industrija softvera", "Softverske licence", "Kvalitet, testiranje i održavanje softvera"], "sw": "Po izboru nastavnika"}]}, {"name": "Programiranje", "lang": "uporedo C++ i C#", "fond": "godišnje 111 časova", "note": "", "themes": [{"t": "Osnovni algebarski algoritmi", "hLabel": "20", "h": 20, "sub": ["Prosti brojevi", "Rastavljanje na proste činioce", "NZD i NZS i primene"], "sw": "Po izboru nastavnika"}, {"t": "Geometrijski algoritmi", "hLabel": "20", "h": 20, "sub": ["Prave i duži (pripadnost, preseci)", "Trouglovi i četvorouglovi (obim, površina, pripadnost tačke)", "Konveksni mnogouglovi", "Osnovi računarske grafike i vizuelizacije"], "sw": "Po izboru nastavnika"}, {"t": "Algoritmi nad tekstom i tekstualnim datotekama", "hLabel": "20", "h": 20, "sub": ["Niske i osnovne operacije (pretraga i izdvajanje podniske)", "Regularni izrazi", "Tehnika rekurzivnog spusta"], "sw": "Po izboru nastavnika"}, {"t": "Grafovski algoritmi", "hLabel": "30", "h": 30, "sub": ["Predstavljanje grafa", "Obilazak grafa", "Komponente povezanosti", "Topološko sortiranje"], "sw": "Po izboru nastavnika"}, {"t": "Odabrani algoritmi i strukture podataka", "hLabel": "20", "h": 20, "sub": ["Nastavnik bira jednu ili više oblasti: Primov, Kraskalov, Dajkstrin i Flojd-Varšalov algoritam", "Prošireni Euklidov algoritam i kineska teorema o ostacima", "Konveksni omotač i preseci", "KMP, Bojer-Mur, Rabin-Karp, Manačer, Z-algoritam, sufiksna drveta", "Povezane liste, binarna drveta, hip, segmentna i Fenvikova drveta"], "sw": "Po izboru nastavnika"}]}, {"name": "Objektno orijentisano programiranje", "lang": "C#", "fond": "godišnje 37 časova teorije + 111 časova vežbi", "note": "", "themes": [{"t": "Osnovni pojmovi objektno orijentisanog programiranja", "hLabel": "50", "h": 50, "sub": ["Karakteristike OO paradigme", "Primena gotovih klasa i objekata", "Modelovanje", "Apstrakcija", "Klasa i objekat", "Konstruktori i destruktor", "Polja i metode", "Enkapsulacija i prava pristupa", "Ponovna upotreba klasa", "Veze između klasa"], "sw": "Po izboru nastavnika"}, {"t": "Principi nasleđivanja i polimorfizma", "hLabel": "70", "h": 70, "sub": ["Natklasa i izvedene klase", "Pristup komponentama osnovne klase", "Hijerarhija klasa", "Vrste polimorfizma", "Virtuelne metode", "Apstraktne metode i klase", "Interfejsi"], "sw": "Po izboru nastavnika"}, {"t": "Projektni zadatak", "hLabel": "22", "h": 22, "sub": ["Faze projekta", "Izrada", "Prezentovanje idejnog rešenja", "Prezentovanje i analiza rešenja"], "sw": "Po izboru nastavnika"}]}, {"name": "Baze podataka", "lang": "", "fond": "godišnje 37 časova teorije + 37 časova vežbi", "note": "", "themes": [{"t": "Projektovanje baza podataka", "hLabel": "25", "h": 25, "sub": ["Potreba za bazama podataka", "Relaciona baza", "Logički model i dijagram entiteta i veza (ERD)", "Entiteti, atributi, veze", "Normalizacija modela"], "sw": "Po izboru nastavnika"}, {"t": "Relacione baze podataka", "hLabel": "4", "h": 4, "sub": ["Izrada relacione baze na osnovu logičkog modela", "Tabela", "Primarni i strani ključ i druga ograničenja"], "sw": "Po izboru nastavnika"}, {"t": "Upitni jezik SQL", "hLabel": "30", "h": 30, "sub": ["Upit SELECT", "Kreiranje tabela i pogleda", "INSERT, UPDATE, DELETE", "Transakcije", "Administracija baze i višekorisnički rad"], "sw": "Po izboru nastavnika"}, {"t": "Projektni zadatak", "hLabel": "15", "h": 15, "sub": ["Faze projekta", "Izrada", "Vrednovanje rezultata"], "sw": "PowerPoint (dokumentacija projekta); ostalo po izboru nastavnika"}, {"t": "Teorija oblikovanja baza podataka (opciono)", "hLabel": "prema interesovanju", "h": 0, "sub": ["Relacioni model kao formalni sistem i relaciona algebra", "Funkcionalne zavisnosti i anomalije održavanja", "Armstrongove aksiome i zatvorenja", "Normalne forme i normalizacija dekompozicijom"], "sw": "Po izboru nastavnika"}]}, {"name": "Diskretna matematika", "lang": "", "fond": "godišnje 74 časa", "note": "", "themes": [{"t": "Grafovi", "hLabel": "16", "h": 16, "sub": ["Osnovni pojmovi i tipovi grafova", "Stepen čvora i posledice", "Ojlerovi grafovi", "Najkraći put i Dajkstrin algoritam", "Minimalni skelet i Kraskalov algoritam", "Teorema o četiri boje"], "sw": "Po izboru nastavnika"}, {"t": "Logika i skupovi", "hLabel": "20", "h": 20, "sub": ["Aksiomatski sistem, dokazi i izvođenja", "Potpun sistem veznika", "DNF i KNF", "Karnoove mape", "Metod rezolucije", "Uređeni skupovi", "Bulove algebre i aksiome", "Kvantifikatori, valjane formule, Ojlerov dijagram"], "sw": "Po izboru nastavnika"}, {"t": "Elementarna teorija brojeva", "hLabel": "15", "h": 15, "sub": ["Kongruencije i račun ostataka", "Mala Fermaova teorema i primene", "Kineska teorema o ostacima", "Diofantove jednačine"], "sw": "Po izboru nastavnika"}, {"t": "Kombinatorika", "hLabel": "17", "h": 17, "sub": ["Formula uključenja i isključenja", "Varijacije, permutacije, kombinacije", "Binomna formula i binomni koeficijenti", "Homogene linearne diferencne jednačine do drugog reda sa konstantnim koeficijentima"], "sw": "Po izboru nastavnika"}]}]}, {"name": "IV razred", "subjects": [{"name": "Baze podataka", "lang": "", "fond": "godišnje 33 časa teorije + 66 časova vežbi", "note": "", "themes": [{"t": "Programiranje i baza podataka", "hLabel": "75", "h": 75, "sub": ["Programi sa SQL naredbama nad bazom, na jedan od dva načina: programiranje unutar sistema za upravljanje bazama (procedure, funkcije, trigeri, kursori) ili program u jeziku višeg nivoa (Java, C#…) sa ugnježdenim SQL naredbama"], "sw": "Java ili C# sa SQL naredbama; sistem za upravljanje bazom po izboru nastavnika"}, {"t": "Druge aktuelne tehnologije", "hLabel": "9", "h": 9, "sub": ["Aktuelne tehnologije", "Drugi načini organizovanja podataka"], "sw": "Po izboru nastavnika"}, {"t": "Projektni zadatak", "hLabel": "15", "h": 15, "sub": ["Faze projekta", "Izrada", "Vrednovanje rezultata"], "sw": "PowerPoint (dokumentacija projekta); ostalo po izboru nastavnika"}]}, {"name": "Programske paradigme", "lang": "", "fond": "godišnje 99 časova vežbi", "note": "", "themes": [{"t": "Uvod u programske paradigme", "hLabel": "5", "h": 5, "sub": ["Pojam paradigme", "Deklarativno i imperativno programiranje", "Klasifikacija jezika po paradigmi", "Kombinovanje paradigmi", "Proceduralna, objektno orijentisana i skript paradigma"], "sw": "Po izboru nastavnika"}, {"t": "Logičko programiranje", "hLabel": "26", "h": 26, "sub": ["Logičke osnove (predikatska logika prvog reda, Hornove klauzule, unifikacija, rezolucija)", "Sintaksa jezika PROLOG", "Činjenice, pravila i ciljevi", "Unifikacija, bektreking i stablo izračunavanja", "Funkcije kao relacije", "Rekurzija", "Aritmetika (operator is)", "Liste", "Rez (crveni i zeleni)", "Kombinatorni problemi i logičke zagonetke"], "sw": "Varijanta jezika PROLOG"}, {"t": "Funkcionalno programiranje", "hLabel": "26", "h": 26, "sub": ["Karakteristike paradigme (bez sporednih efekata, referencijalna transparentnost, imutabilnost, lenjo izračunavanje)", "Sistem tipova i Karijeve funkcije", "Izrazi i lambda izrazi", "Uparivanje šablona", "Liste", "Funkcije višeg reda (map, filter, fold)", "Rekurzivne funkcije", "Algebarski, rekurzivni i generički tipovi", "Ulaz-izlaz, funktori i monade"], "sw": "Haskell, F#, Lisp, Scheme, Clojure ili C#, JavaScript"}, {"t": "Savremena veštačka inteligencija", "hLabel": "42", "h": 42, "sub": ["Pojam VI i mašinskog učenja i istorija", "Primeri upotrebe", "Mašinsko učenje kao programiranje zasnovano na podacima", "Prikupljanje i labeliranje podataka", "Regresija, klasterizacija, klasifikacija, nadgledano i nenadgledano učenje, perceptron, neuronske mreže", "Klasično i duboko učenje", "Upotreba gotovog modela", "Merenje kvaliteta (matrica konfuzije)", "K najbližih suseda", "Praktična ograničenja i etički problemi"], "sw": "Jezik poznat učenicima; po potrebi Python"}]}, {"name": "Veb programiranje", "lang": "", "fond": "godišnje 66 časova vežbi", "note": "", "themes": [{"t": "Računarske mreže i internet", "hLabel": "6", "h": 6, "sub": ["Obnavljanje: pojam i komponente mreže, uloga uređaja, mrežni hardver i softver, internet servisi i protokoli"], "sw": "Po izboru nastavnika"}, {"t": "Opisni jezik HTML", "hLabel": "10", "h": 10, "sub": ["Principi veb dizajna i gotova rešenja (WordPress, Weebly, Wix)", "Elementi i atributi", "Struktura strane", "Zaglavlje i metapodaci", "Formatiranje teksta", "Liste i tabele", "Veze i adrese", "Multimedijalni sadržaj", "Formular"], "sw": "Gotova rešenja: WordPress, Weebly, Wix"}, {"t": "Stilski listovi – jezik CSS", "hLabel": "10", "h": 10, "sub": ["Uključivanje stilova u HTML", "Najčešća svojstva", "Selektori", "Raspored elemenata", "Primer stilizovanja strane"], "sw": "Po izboru nastavnika"}, {"t": "Skript jezik JavaScript za klijentsko programiranje", "hLabel": "15", "h": 15, "sub": ["Umetanje i izvršavanje skripta", "Vrednosti, promenljive, izrazi, objekti i nizovi", "Funkcije, metode, događaji", "Kontrola toka", "Formulari", "Interaktivni elementi strane"], "sw": "U dodatnoj nastavi: jQuery, Bootstrap, Canvas API"}, {"t": "Serversko programiranje", "hLabel": "15", "h": 15, "sub": ["Uloga klijenta i servera", "Osnovni elementi serverskog jezika", "Prenos podataka klijent–server", "Obrada podataka serverskim skriptovima", "Dinamičko generisanje strane", "Rad sa bazom podataka u veb-aplikaciji"], "sw": "PHP, Python (Flask, Django), Ruby, ASP.NET/C#, Node.js"}, {"t": "Projektni zadatak", "hLabel": "10", "h": 10, "sub": ["Faze projekta", "Izrada", "Vrednovanje rezultata"], "sw": "Po izboru nastavnika"}]}]}]};
+const PAL=['#2f6db5','#e0803a','#3a9b78','#c4505b','#7d62b8','#c9a227','#3a9fb5','#b8648f','#6c8a3a','#8a6d4f'];
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#intro').textContent=DATA.intro;
+const tabs=$('#tabs'),panel=$('#panel');
+DATA.grades.forEach((g,gi)=>{
+  const b=document.createElement('button');b.role='tab';b.id='t'+gi;
+  const n=g.subjects.length;
+  b.innerHTML=esc(g.name)+'<small>'+n+' predmeta</small>';
+  b.onclick=()=>selGrade(gi,true);
+  b.onkeydown=e=>{if(e.key==='ArrowRight')selGrade((gi+1)%4,true,true);if(e.key==='ArrowLeft')selGrade((gi+3)%4,true,true)};
+  tabs.appendChild(b);
+});
+let curG=0,curS=null,curT=null;
+function selGrade(gi,push,focus){
+  curG=gi;closeDrawer();
+  [...tabs.children].forEach((b,i)=>{b.setAttribute('aria-selected',i===gi);b.tabIndex=i===gi?0:-1});
+  if(focus)tabs.children[gi].focus();
+  const g=DATA.grades[gi];
+  const totT=g.subjects.reduce((a,s)=>a+s.themes.length,0);
+  const totH=g.subjects.reduce((a,s)=>a+s.themes.reduce((x,t)=>x+t.h,0),0);
+  let h=`<div class="summary"><div><b>${g.subjects.length}</b>predmeta</div><div><b>${totT}</b>tema</div><div><b>${totH}</b>časova po temama</div></div>
+  <p class="hint">Kliknite na deo trake ili na temu za podteme i predloženi softver.</p><div class="grid">`;
+  g.subjects.forEach((s,si)=>{
+    const sum=s.themes.reduce((a,t)=>a+t.h,0);
+    h+=`<article class="card"><h2>${esc(s.name)}</h2><div class="meta">${s.lang?`<span class="pill lang">${esc(s.lang)}</span>`:''}<span class="pill">${esc(s.fond)}</span></div>
+    <div class="bar" role="group" aria-label="Raspodela časova po temama">`;
+    s.themes.forEach((t,ti)=>{if(t.h)h+=`<button class="seg" data-s="${si}" data-t="${ti}" style="flex:${t.h};background:${PAL[ti%PAL.length]}" title="${esc(t.t)} – ${t.h} č." aria-label="${esc(t.t)}, ${t.h} časova"></button>`});
+    h+=`</div><div class="barlbl"><span></span><span>${sum} časova po temama</span></div><ul class="themes">`;
+    s.themes.forEach((t,ti)=>{h+=`<li><button data-s="${si}" data-t="${ti}"><span class="dot" style="background:${t.h?PAL[ti%PAL.length]:'#cfd4dc'}"></span><span>${esc(t.t)}</span><span class="hrs">${t.h?t.h+' č.':esc(t.hLabel)}</span></button></li>`});
+    h+=`</ul>${s.note?`<p class="note">${esc(s.note)}</p>`:''}</article>`;
+  });
+  panel.innerHTML=h+'</div>';
+  panel.querySelectorAll('[data-t]').forEach(el=>{
+    el.onclick=()=>openTheme(+el.dataset.s,+el.dataset.t,el);
+    el.onmouseenter=()=>hl(el,true);el.onmouseleave=()=>hl(el,false);
+  });
+  if(typeof applyFilter==='function'&&(chip||query))applyFilter();
+  if(push){try{history.replaceState(null,'','#r'+(gi+1))}catch(e){}}
+}
+function pair(el){return panel.querySelectorAll(`[data-s="${el.dataset.s}"][data-t="${el.dataset.t}"]`)}
+function hl(el,on){pair(el).forEach(x=>x.classList.toggle('hl',on))}
+let lastFocus=null;
+function openTheme(si,ti,from){
+  if(from)lastFocus=from;
+  curS=si;curT=ti;
+  const g=DATA.grades[curG],s=g.subjects[si],t=s.themes[ti];
+  const sum=s.themes.reduce((a,x)=>a+x.h,0);
+  panel.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));
+  panel.querySelectorAll(`[data-s="${si}"][data-t="${ti}"]`).forEach(x=>x.classList.add('active'));
+  $('#dCrumb').textContent=g.name+' · '+s.name+(s.lang?' ('+s.lang+')':'');
+  $('#dTitle').innerHTML=hiText(t.t);
+  $('#dColor').style.background=t.h?PAL[ti%PAL.length]:'#cfd4dc';
+  const free=t.sw.startsWith('Po izboru');
+  $('#dBody').innerHTML=`<div class="stat"><b>${t.h?t.h:'–'}</b><span>${t.h?'časova (okvirno)':esc(t.hLabel)}</span></div>
+   <div class="share">${t.h?`${Math.round(t.h/sum*100)}% časova predmeta${t.hLabel!==String(t.h)?' · '+esc(t.hLabel):''}`:''}</div>
+   <h4>Podteme</h4><ul>${t.sub.map(x=>'<li>'+hiText(x)+'</li>').join('')}</ul>
+   <h4>Predloženi softver</h4><div class="sw${free?' free':''}">${hiText(t.sw)}</div>`;
+  $('#dPrev').disabled=ti===0;$('#dNext').disabled=ti===s.themes.length-1;
+  $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');
+  $('#dClose').focus({preventScroll:true});
+}
+function closeDrawer(){
+  if(!$('#drawer').classList.contains('on'))return;
+  $('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on');
+  panel.querySelectorAll('.active').forEach(x=>x.classList.remove('active'));
+  if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true});
+}
+$('#dClose').onclick=closeDrawer;$('#scrim').onclick=closeDrawer;
+$('#dPrev').onclick=()=>openTheme(curS,curT-1);$('#dNext').onclick=()=>openTheme(curS,curT+1);
+document.addEventListener('keydown',e=>{
+  if(!$('#drawer').classList.contains('on'))return;
+  if(e.key==='Escape')closeDrawer();
+  if(e.key==='ArrowDown'&&!$('#dNext').disabled){e.preventDefault();openTheme(curS,curT+1)}
+  if(e.key==='ArrowUp'&&!$('#dPrev').disabled){e.preventDefault();openTheme(curS,curT-1)}
+});
+
+const CHIPS=[['Jezici',[['C++',/C\+\+/],['C#',/C#/],['Java',/\bJava\b(?!Script)/],['Python',/Python/],['JavaScript',/JavaScript/],['SQL',/SQL/],['PROLOG',/PROLOG/],['Haskell',/Haskell/],['PHP',/PHP/]]],
+['Alati',[['Excel / Calc',/Excel|Calc/],['Octave / Matlab',/Octave|Matlab/],['LogiSim',/LogiSim/],['NASM',/NASM/],['Arduino / micro:bit',/Arduino|micro:bit/],['WordPress',/WordPress/],['PowerPoint',/PowerPoint/],['Po izboru nastavnika',/^Po izboru nastavnika$/,'free']]]];
+let chip=null,query='';
+const chipBox=$('#chips');
+CHIPS.forEach(([lbl,list])=>{const s=document.createElement('span');s.className='lbl';s.textContent=lbl;chipBox.appendChild(s);
+ list.forEach(([name,re,cls])=>{const b=document.createElement('button');b.className='chip'+(cls?' '+cls:'');b.textContent=name;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{chip=chip&&chip.name===name?null:{name,re};[...chipBox.querySelectorAll('.chip')].forEach(x=>x.setAttribute('aria-pressed',chip&&x.textContent===chip.name));applyFilter()};chipBox.appendChild(b)})});
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'dj');
+function matches(s,t){
+  if(chip){const hay=t.sw+' '+(s.lang||'');if(!chip.re.test(chip.re.source.startsWith('^')?t.sw:hay))return false}
+  if(query){const hay=norm([t.t,...t.sub,t.sw,s.name].join(' '));if(!query.split(/\s+/).every(w=>hay.includes(w)))return false}
+  return true}
+function hiText(txt){
+  if(!query)return esc(txt);
+  const n=norm(txt),R=[];
+  query.split(/\s+/).filter(Boolean).forEach(w=>{let i=0;while((i=n.indexOf(w,i))>-1){R.push([i,i+w.length]);i+=w.length}});
+  if(!R.length)return esc(txt);
+  R.sort((a,b)=>a[0]-b[0]);const M=[];R.forEach(r=>{const l=M[M.length-1];if(l&&r[0]<=l[1])l[1]=Math.max(l[1],r[1]);else M.push(r.slice())});
+  let out='',p=0;M.forEach(([a,b])=>{out+=esc(txt.slice(p,a))+'<mark>'+esc(txt.slice(a,b))+'</mark>';p=b});return out+esc(txt.slice(p))}
+function applyFilter(){
+  const on=!!(chip||query);
+  document.body.classList.toggle('filtering',on);
+  $('#qx').style.display=query?'block':'none';
+  let total=0;
+  DATA.grades.forEach((g,gi)=>{let c=0;g.subjects.forEach(s=>s.themes.forEach(t=>{if(matches(s,t))c++}));total+=c;
+    const tab=tabs.children[gi];let b=tab.querySelector('.cnt');
+    if(on){if(!b){b=document.createElement('span');b.className='cnt';tab.firstChild.after(b)}b.textContent=c;b.classList.toggle('zero',!c)}else if(b)b.remove()});
+  const g=DATA.grades[curG];
+  panel.querySelectorAll('.card').forEach((card,si)=>{const s=g.subjects[si];let any=false;
+    s.themes.forEach((t,ti)=>{const m=!on||matches(s,t);any=any||m;
+      const li=card.querySelectorAll('.themes li')[ti];li.classList.toggle('hit',on&&m);li.classList.toggle('nohit',on&&!m);
+      li.querySelector('span:nth-child(2)').innerHTML=hiText(t.t);
+      const seg=card.querySelector(`.seg[data-t="${ti}"]`);if(seg)seg.classList.toggle('nohit',on&&!m)});
+    card.classList.toggle('nohit',on&&!any)});
+  const here=on?g.subjects.reduce((a,s)=>a+s.themes.filter(t=>matches(s,t)).length,0):0;
+  $('#status').innerHTML=on?`Filteru odgovara ukupno ${total} tema, od toga ${here} u ovom razredu. Broj po razredima je na tabovima. <button id="clr">Poništi filter</button>`:'';
+  if(on)$('#clr').onclick=()=>{chip=null;query='';$('#q').value='';chipBox.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));applyFilter()};
+}
+let qt;$('#q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{query=norm(e.target.value.trim());applyFilter()},120)};
+$('#qx').onclick=()=>{$('#q').value='';query='';applyFilter();$('#q').focus()};
+const m=location.hash.match(/^#r([1-4])$/);selGrade(m?+m[1]-1:0,false);
+</script></body></html>

@@ -1,0 +1,513 @@
+<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style></head><body><title>ВИ усмерење — одлуке</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: radna sveska za konsultacije — uska kolona teksta, kartice samo za opcije, lepljiva navigacija po celinama */
+:root{
+  --paper:#f7f8f6; --surface:#ffffff; --ink:#1b2626; --muted:#5b6a69; --line:#d9e0de;
+  --accent:#17616b; --accent-soft:#e2f0f0; --accent-ink:#0f4950;
+  --warn:#9a5b00; --warn-soft:#fbf0dc; --err:#a3302a; --err-soft:#f9e3e1; --ok:#2f6f3a; --ok-soft:#e3f1e5;
+  --f-display:"Literata", Georgia, "Times New Roman", serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono:"IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#141b1b; --surface:#1b2424; --ink:#e3ebea; --muted:#9db0ae; --line:#2f3d3c;
+  --accent:#5fb9c2; --accent-soft:#1f3a3d; --accent-ink:#9fdde3;
+  --warn:#e3a94a; --warn-soft:#3a2d16; --err:#ee8c84; --err-soft:#3d1f1d; --ok:#7cc88a; --ok-soft:#1d3322; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141b1b; --surface:#1b2424; --ink:#e3ebea; --muted:#9db0ae; --line:#2f3d3c;
+  --accent:#5fb9c2; --accent-soft:#1f3a3d; --accent-ink:#9fdde3;
+  --warn:#e3a94a; --warn-soft:#3a2d16; --err:#ee8c84; --err-soft:#3d1f1d; --ok:#7cc88a; --ok-soft:#1d3322; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:22px 14px}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:650 clamp(24px,4vw,34px)/1.15 var(--f-display);margin:8px 0 6px;text-wrap:balance}
+h2{font:650 22px/1.25 var(--f-display);margin:0 0 10px;text-wrap:balance}
+h3{font:600 16px/1.3 var(--f-body);margin:0 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.sub{color:var(--muted);max-width:70ch;margin:0}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;padding:12px 12px 10px;color:var(--muted);text-decoration:none;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+main .wrap{padding-block:26px 60px}
+section.view{display:grid;gap:28px}
+.lead{font-size:16.5px}
+ol.steps,ul.plain{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ol.steps{counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+ol.steps li::before{content:counter(s);font:500 14px/30px var(--f-mono);width:30px;height:30px;text-align:center;border:1px solid var(--accent);color:var(--accent-ink);border-radius:50%}
+ul.plain li{padding-left:18px;position:relative}
+ul.plain li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;background:var(--accent);border-radius:1px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.map{grid-template-columns:1fr}}
+.map .col{display:grid;gap:8px;align-content:start}
+.map .col>div:first-child{font:500 12px/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.chip{display:flex;gap:10px;align-items:baseline;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--surface);text-decoration:none;color:var(--ink)}
+.chip b{font:500 13px var(--f-mono);color:var(--accent-ink)}
+.chip small{display:block;color:var(--muted);font-size:12.5px}
+.tag{display:inline-block;font:500 11.5px/1 var(--f-mono);padding:4px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent-ink);letter-spacing:.03em;white-space:nowrap}
+.tag.lvl{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.dec{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:14px}
+.dec-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}
+.dec-head .id{font:500 15px var(--f-mono);color:var(--accent-ink)}
+.dec-head h2{margin:0;flex:1 1 300px}
+.fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.fac{grid-template-columns:1fr}}
+.fac div{font-size:13.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+.fac b{color:var(--ink);font-weight:600}
+.intl{font-size:13.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+.intl b{color:var(--ink);font-weight:600}
+.intl ul{margin:4px 0 0;padding-left:18px}
+.src{display:grid;gap:14px}
+.src h3{margin:0 0 4px}
+.src ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:13.5px}
+.src a{color:var(--accent-ink);overflow-wrap:anywhere}
+.src .u{color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.opt{position:relative;display:grid;gap:8px;align-content:start;padding:13px 13px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt .oh{display:flex;gap:8px;align-items:baseline}
+.opt .L{font:600 17px var(--f-display);color:var(--accent-ink);min-width:1.2em}
+.opt .nm{font-weight:600}
+.opt .rec{margin-left:auto}
+.opt p{font-size:13.5px;margin:0}
+.pc{display:grid;gap:4px;font-size:13px}
+.pc span{display:block;padding-left:16px;position:relative}
+.pc .p::before{content:"+";position:absolute;left:0;color:var(--ok);font-weight:600}
+.pc .c::before{content:"−";position:absolute;left:0;color:var(--err);font-weight:600}
+.sc{display:grid;grid-template-columns:auto auto;gap:2px 10px;font-size:12px;color:var(--muted);justify-content:start}
+.dots{display:inline-flex;gap:3px;align-items:center}
+.dots i{width:8px;height:8px;border-radius:50%;border:1px solid var(--accent);display:inline-block}
+.dots i.f{background:var(--accent)}
+.stance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:720px){.stance{grid-template-columns:1fr}}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+textarea,input[type=text],select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+textarea{min-height:64px;resize:vertical}
+.ask{font-size:14px;background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+.ask b{font-weight:600}
+.asks{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}
+.asks .me{color:var(--ink)}
+button{font:500 14px var(--f-body);border-radius:6px;padding:9px 14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--surface)}
+button.ghost{background:transparent;color:var(--accent-ink)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{padding:6px 10px;background:transparent;color:var(--ink);border-color:var(--line);font-family:var(--f-mono)}
+.seg button.on{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.simgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:820px){.simgrid{grid-template-columns:1fr}}
+.simrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.simrow .t{font-size:13.5px}
+.simrow .t b{font:500 13px var(--f-mono);color:var(--accent-ink);margin-right:4px}
+.msg{font-size:13.5px;padding:8px 10px;border-radius:6px;display:flex;gap:8px}
+.msg.err{background:var(--err-soft);color:var(--err)}
+.msg.warn{background:var(--warn-soft);color:var(--warn)}
+.msg.info{background:var(--accent-soft);color:var(--accent-ink)}
+.msg.ok{background:var(--ok-soft);color:var(--ok)}
+.msg span{color:var(--ink)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:70px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+.bar .track{height:14px;background:var(--accent-soft);border-radius:3px;overflow:hidden;display:flex}
+.bar .b1{background:var(--accent);opacity:.55}
+.bar .b2{background:var(--accent)}
+.bar .v{font:500 12.5px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--accent)}
+.legend i.l1{opacity:.55}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:500 12px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sccards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.sccards{grid-template-columns:1fr}}
+.scc{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:14px;display:grid;gap:8px;align-content:start}
+.scc.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.scc h3{font:650 18px var(--f-display);margin:0}
+.scc .pk{font:500 12.5px var(--f-mono);color:var(--muted);letter-spacing:.02em}
+.crit{display:grid;gap:6px}
+.crit div{display:grid;grid-template-columns:minmax(0,1fr) 120px 34px;gap:8px;align-items:center;font-size:13px}
+.crit .track{height:8px;background:var(--accent-soft);border-radius:4px;overflow:hidden}
+.crit .track i{display:block;height:100%;background:var(--accent)}
+.crit .v{font:500 12px var(--f-mono);text-align:right}
+.note{font-size:12.5px;color:var(--muted)}
+.status{font-size:13.5px}
+.pill{display:inline-block;font:500 11.5px/1 var(--f-mono);padding:4px 7px;border-radius:999px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.none{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.summary{display:grid;gap:6px}
+.summary a{color:var(--accent-ink)}
+.progress{font:500 12.5px var(--f-mono);color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.bar .track>*,.crit .track i{transition:width .25s ease}}
+</style>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow" id="eb"></div>
+  <h1 id="ttl"></h1>
+  <p class="sub" id="subt"></p>
+</div></header>
+<nav class="tabs" aria-label="Делови"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap">
+  <section class="view" id="v-pregled" hidden></section>
+  <section class="view" id="v-odluke" hidden></section>
+  <section class="view" id="v-scenariji" hidden></section>
+  <section class="view" id="v-fakulteti" hidden></section>
+  <section class="view" id="v-stav" hidden></section>
+  <section class="view" id="v-zbir" hidden></section>
+</div></main>
+
+<script>
+const DATA = {"version":"0.4","date":"новембар 2026.","title":"Усмерење ка вештачкој интелигенцији","subtitle":"Одлуке, опције и сценарији за унапређење програма одељења за ученике са посебним способностима за рачунарство и информатику Гимназије „Бора Станковић“ у Нишу","sources":[{"group":"Национални оквир","items":[{"name":"План наставе и учења за гимназију за ученике са посебним способностима за рачунарство и информатику","use":"Предмети и годишњи фонд часова; садржаји званичних програма. Број Просветног гласника допунити.","url":"https://www.gimnazijaso.edu.rs/gimnazija/nastavni-predmeti/2021/IT.pdf"}]},{"group":"Предлози наставника Гимназије „Бора Станковић“ у Нишу","items":[{"name":"„I разред“","use":"Идеје за ВИ у Рачунарским системима, Примени рачунара и Програмирању (нпр. „ВИ ментор“)."},{"name":"„Програмирање II обогаћено ВИ“","use":"Званични програм Програмирања II са разрађеним ВИ допунама за све теме."},{"name":"„II разред“","use":"Оперативни системи и рачунарске мреже са ВИ допунама."},{"name":"„III разред“ и „III разред — допуна“","use":"Базе података, Примена рачунара, Програмирање, ООП, Дискретна математика."},{"name":"„IV разред“","use":"Базе података IV са ВИ допунама; Програмске парадигме са предлогом активности."}]},{"group":"Електронски факултет у Нишу","items":[{"name":"ОАС Електротехника и рачунарство, акредитација 2026 — књига предмета","use":"Садржај и језици предмета; модул РИИ.","url":"https://www.elfak.ni.ac.rs/downloads/akreditacija-2026/knjiga-predmeta-oas-2026.pdf"},{"name":"Студијски програми по актуелној акредитацији","use":"Преглед програма и модула.","url":"https://www.elfak.ni.ac.rs/studije/studijski-programi-aktuelna-akreditacija"},{"name":"Распоред предмета модула РИИ (акредитација 2019)","use":"Распоред по семестрима (распоред за 2026. није објављен).","url":"https://www.elfak.ni.ac.rs/studije/oas-akreditacija-2019/oas-rii-2019"},{"name":"Мастер академске студије Вештачка интелигенција","use":"Предмети и предзнања.","url":"https://www.elfak.ni.ac.rs/studije/master-akademske-studije/vestacka-inteligencija"},{"name":"Упис на ОАС","use":"Пријемни испит.","url":"https://www.elfak.ni.ac.rs/upis-oas"}]},{"group":"Природно-математички факултет у Нишу (само предмети везани за ВИ)","items":[{"name":"ОАС Рачунарске науке (2021)","use":"План студија; предмети везани за ВИ, математику и програмске језике.","url":"https://www.pmf.ni.ac.rs/departman-za-racunarske-nauke-studijski-programi/osnovne-akademske-studije-studijski-program-racunarske-nauke-2021/"},{"name":"МАС Вештачка интелигенција и машинско учење (2021)","use":"План студија.","url":"https://www.pmf.ni.ac.rs/departman-za-racunarske-nauke-studijski-programi/master-akademske-studije-studijski-program-vestacka-inteligencija-i-masinsko-ucenje-2021/"},{"name":"Акредитациона документација 2021, табела 5.2 (спецификације предмета)","use":"Садржај и језици предмета.","url":"http://operator.pmf.ni.ac.rs/akreditacijaPMF2021/dokumentacija/racunarske_nauke/pocetna.html"}]},{"group":"Програми у другим земљама и домаћи материјали","items":[{"name":"Баварска, Fachoberschule 12 — „Künstliche Intelligenz und Wirtschaftsinformatik“","use":"Технички ВИ садржаји на средњошколском нивоу.","url":"https://www.lehrplanplus.bayern.de/fachlehrplan/fos/12/kuenstliche_intelligenz_u_wirtschaftsinformatik"},{"name":"Баварска, Fachschule — оглед „Schwerpunkt KI“","use":"ВИ тежиште на постојећим смеровима.","url":"https://www.isb.bayern.de/fileadmin/user_upload/Berufliche_Schulen/Fachschule_Fachakademie/Fachschule_Lehrplan/FS_LP_KI_Schwerpunkt.pdf"},{"name":"Аустрија, HTL Krems — ИТ одсек (продубљивање ВИ); најава ИТ HTL са ВИ тежиштем у Бечу","use":"Усмерење у завршним годинама.","url":"https://htlkrems.ac.at/it"},{"name":"САД, Џорџија — Artificial Intelligence Pathway","use":"Низ од три предмета.","url":"https://ai4k12.org/wp-content/uploads/artificialintelligencepathway.pdf"},{"name":"Индија, CBSE — предмет Artificial Intelligence (843), XI–XII","use":"Двогодишња структура, Python, ML, пројекат.","url":"https://cbseacademic.nic.in/web_material/Curriculum27/SrSec/843-AI-XI.pdf"},{"name":"Јужна Кореја — изборни предмети „Основе ВИ“ и „Математика за ВИ“","use":"Математика за ВИ као посебна целина.","url":"https://www.koreatimes.co.kr/southkorea/society/20201120/education-about-ai-to-begin-in-high-schools-next-year"},{"name":"Хрватска, CARNET — факултативни предмет „Умјетна интелигенција“","use":"ВИ писменост.","url":"https://www.carnet.hr/wp-content/uploads/2026/09/Kurikulum_za-SS-3-i-4_2026.pdf"},{"name":"Србија, Петља — курс „Савремена вештачка интелигенција“","use":"Постојећи домаћи материјал за IV разред.","url":"https://petlja.org/kurs/11203"}]},{"group":"Референтни оквири","items":[{"name":"UNESCO — AI Competency Framework for Students (2024)","use":"Оквир исхода.","url":"https://raise.mit.edu/ai-competency-framework-for-students"},{"name":"AI4K12 — Five Big Ideas in AI","use":"Оквир исхода.","url":"https://ai4k12.org/gradeband-progression-charts/"}]}],"sourcesNote":"Подаци о програмима факултета и других земаља проверени су у новембру 2026. на званичним сајтовима. Где програм није био доступан (распоред РИИ по акредитацији 2026, Примена рачунара II, Веб програмирање), то је назначено у тексту.","parties":[{"id":"skola","name":"Наставници Гимназије „Бора Станковић“","short":"Гимназија","focus":"изводљивост, сатница, материјали, ученици"},{"id":"etf","name":"Електронски факултет у Нишу","short":"ЕТФ","focus":"усклађеност са ОАС Електротехника и рачунарство (модул РИИ) и мастером ВИ"},{"id":"pmf","name":"Природно-математички факултет у Нишу","short":"ПМФ","focus":"усклађеност са ОАС Рачунарске науке и мастером ВИ и машинско учење"}],"fixed":["Наставни план се не мења: називи предмета и годишњи фонд часова остају исти. Теме и часови се слободно прерасподељују унутар предмета.","Обухваћени су стручни ИТ предмети. Математика, Дискретна математика и слободне активности нису предмет измена.","Циљни ниво: класично машинско учење и увод у неуронске мреже. Дубоко учење и напредне теме остају факултетима.","Постојеће ВИ допуне наставника задржавају се као основа; уређују се, а не пишу изнова."],"criteria":[{"id":"usk","name":"Усклађеност са факултетима","hint":"Попуњава празнине у програмима ЕТФ и ПМФ, без дуплирања"},{"id":"vi","name":"Дубина ВИ знања","hint":"Колико заокружено знање ученик стиче"},{"id":"izv","name":"Изводљивост","hint":"Наставници, материјали, опрема, координација"},{"id":"sad","name":"Очување постојећег садржаја","hint":"Колико се постојећих тема скраћује"}],"levels":[{"id":"S","name":"Стратешка","text":"Одређује оквир. Одлучује се прва."},{"id":"T","name":"Структурне","text":"Шта се сели и између којих предмета. Зависе од стратешке и једна од друге."},{"id":"P","name":"Педагошке","text":"Начин рада. Могу се решавати независно, и после увођења."}],"subjects":[{"id":"PR1","g":1,"name":"Примена рачунара","fund":111},{"id":"PG1","g":1,"name":"Програмирање","fund":185},{"id":"RS","g":1,"name":"Рачунарски системи","fund":74},{"id":"PR2","g":2,"name":"Примена рачунара","fund":74},{"id":"PG2","g":2,"name":"Програмирање","fund":185},{"id":"OSM","g":2,"name":"Оперативни системи и рачунарске мреже","fund":74},{"id":"PR3","g":3,"name":"Примена рачунара","fund":74},{"id":"PG3","g":3,"name":"Програмирање","fund":111},{"id":"OOP","g":3,"name":"Објектно оријентисано програмирање","fund":148},{"id":"BP3","g":3,"name":"Базе података","fund":74},{"id":"BP4","g":4,"name":"Базе података","fund":99},{"id":"PP","g":4,"name":"Програмске парадигме","fund":99},{"id":"WEB","g":4,"name":"Веб програмирање","fund":66}],"base":[{"s":"RS","h":4,"add":"ВИ асистент уз симулатор асемблера; дигитални запис слике и звука као подаци"},{"s":"PG2","h":30,"add":"Класични ВИ алгоритми (постојећа допуна): простор стања, BFS/DFS, A*, минимакс, претрага по сличности"},{"s":"OSM","h":8,"add":"CPU/GPU, меморија модела, локална и облачна инференција, приватност (постојећа допуна)"},{"s":"PG3","h":10,"add":"ВИ везе у алгоритмима: A* на графовима, PageRank, едит-растојање, TF-IDF"},{"s":"OOP","h":4,"add":"Пројектовање ВИ компоненти кроз класе и интерфејсе"},{"s":"BP3","h":6,"add":"SQL за припрему података, квалитет података (постојећа допуна)"},{"s":"BP4","h":16,"add":"Векторска репрезентација, претрага по сличности, RAG (постојећа допуна)"}],"decisions":[{"intl":["Баварска FOS и CBSE 843 уводе ВИ као посебан предмет, не као допуне у свим предметима.","Баварска Fachschule додаје ВИ модуле постојећим смеровима („тежиште“), што је најближе опцији Б.","Џорџија има низ од три повезана предмета (вертикала), а HTL Krems продубљивање у завршним годинама (сродно опцији В).","Хрватска (CARNET) има факултативни предмет ВИ писмености, без техничког усмерења."],"id":"О1","level":"S","title":"Модел увођења ВИ","context":"Сада су ВИ допуне распоређене по свим предметима, уз доста понављања (етика, провера генерисаног кода, приватност). Питање је да ли ВИ остаје „по мало свуда“ или добија вертикалу кроз неколико носећих предмета.","fac":{"etf":"Обавезни предмет ВИ тек у 7. семестру модула РИИ. Нема ризика од дуплирања ако гимназија гради темеље.","pmf":"На основним студијама Рачунарских наука нема ВИ предмета; ВИ и ML почињу тек на мастеру."},"lead":["skola","etf","pmf"],"asks":{"skola":"Који предмети могу да буду носећи и да ли њихови наставници могу да преузму већи део ВИ садржаја?","etf":"Да ли вам је кориснији ученик са заокруженим основама ML или са широком ВИ писменошћу?","pmf":"Исто питање као за ЕТФ, имајући у виду да ваш ОАС нема ВИ предмет."},"options":[{"id":"А","name":"Хоризонтално","text":"Допуне у свим предметима (садашње стање, уз уређивање).","pros":"Најмање промена; сваки наставник учествује.","cons":"Нема вертикале; понављање; тешко се прати шта је остварено.","sc":{"usk":2,"vi":1,"izv":3,"sad":3}},{"id":"Б","name":"Кичма","text":"Носећи предмети (Примена рачунара II и III, Програмске парадигме IV) + краће, циљане допуне у осталим.","pros":"Јасна вертикала; мање понављања; одговара међународним примерима.","cons":"Већа промена у носећим предметима; потребна координација.","sc":{"usk":3,"vi":3,"izv":2,"sad":2}},{"id":"В","name":"Само IV разред","text":"ВИ садржаји концентрисани у IV разреду; I–III без измена.","pros":"Најмање задирање у I–III разред.","cons":"Касно и збијено; мало праксе; нема припреме у математици и Python-у.","sc":{"usk":1,"vi":1,"izv":2,"sad":3}}],"rec":"Б"},{"intl":["У прегледаним програмима ВИ се уводи као посебан предмет или модул поред постојећег програма; основни језик осталих предмета се због тога не мења.","Где је језик наведен, ВИ део се ради у Python-у (CBSE 843, курс Петље)."],"id":"О2","level":"S","title":"Основни језик програмирања","context":"Сада се Програмирање I–III изводи у C++, а ООП у C#. Python се помиње само у ВИ допунама. Питање је да ли C++ остаје основни језик, а Python се уводи као други (за податке и ВИ), или се однос мења. Ова одлука одређује О3 (где се Python уводи) и материјале за Програмирање у свим разредима.","fac":{"etf":"Прва година: Алгоритми и програмирање у C; ООП у C++; Python тек у ВИ, ML и Матричним израчунавањима.","pmf":"Увод у програмирање у C; ООП у C++; Python само изборно (Скрипт језици) и на мастеру ВИ."},"lead":["skola","etf","pmf"],"asks":{"skola":"Шта би промена основног језика значила за материјале, обуку и припрему за такмичења?","etf":"Да ли бруцошима више користи чврста C/C++ основа или рано и шире искуство са Python-ом?","pmf":"Исто питање, с обзиром на то да Увод у програмирање и ООП на ПМФ раде у C и C++."},"options":[{"id":"А","name":"C++ основни, Python други","text":"C++ остаје језик Програмирања I–III; Python се уводи као други језик за рад са подацима и ВИ (где и када — О3).","pros":"Континуитет са такмичењима и првом годином оба факултета (C/C++); постојећи материјали остају.","cons":"Два језика оптерећују ученике и наставнике; Python добија мање времена.","sc":{"usk":3,"vi":3,"izv":2,"sad":3},"fx":[]},{"id":"Б","name":"Python основни, C++ други","text":"Програмирање у I разреду почиње у Python-у; C++ се уводи од II разреда за алгоритме, ефикасност и рад са меморијом.","pros":"Нижи праг уласка; ученици рано раде у екосистему ВИ.","cons":"Раскид са праксом такмичења; оба факултета почињу у C-у; нови материјали за Програмирање I и II; обука наставника.","sc":{"usk":2,"vi":3,"izv":1,"sad":1},"fx":[]},{"id":"В","name":"Само C++","text":"Python се не уводи; ВИ се ради у C++ (алгоритми, мали модели од нуле) и кроз готове алате без програмирања.","pros":"Један језик; нема скраћивања због новог језика.","cons":"Нема приступа стандардним ML библиотекама; одступа од праксе оба факултета у ВИ и ML.","sc":{"usk":1,"vi":1,"izv":3,"sad":3},"fx":[]},{"id":"Г","name":"Паралелно од I разреда","text":"C++ у Програмирању I, а Python паралелно у Примени рачунара I, од почетка школовања.","pros":"Најраније искуство са Python-ом; C++ основа остаје.","cons":"Два нова језика у I разреду; ризик да ниједан не буде добро савладан.","sc":{"usk":2,"vi":3,"izv":2,"sad":2},"fx":[{"s":"PR1","h":20,"add":"Python у Примени рачунара I","cut":"Део канцеларијских вештина"}]}],"rec":"А"},{"intl":["CBSE 843 уводи Python на почетку ВИ предмета (XI разред), као први корак.","Курс Петље „Савремена ВИ“ ради у Python-у у IV разреду, што одговара опцији Г."],"id":"О3","level":"T","title":"Где и када се уводи Python","context":"Ако је Python други језик (О2-А), питање је у ком предмету и разреду се уводи. ЕТФ га користи у ВИ и ML предметима, а ПМФ у мастер програму ВИ и машинско учење.","fac":{"etf":"Први језик је C; Python се користи у предметима ВИ, Матрична израчунавања и ML.","pmf":"На ОАС Python постоји само у изборном предмету Скрипт језици (5. семестар). На мастеру ВИ се ML ради у C/C++ и Python-у (NumPy, scikit-learn), а неуронске мреже у NumPy-ју."},"lead":["skola","etf","pmf"],"asks":{"skola":"Шта из постојећег програма Примене рачунара II може да се скрати да би се увео Python?","etf":"Да ли рано увођење Python-а може да ослаби C/C++ основу коју очекујете у првој години?","pmf":"Да ли би Python из гимназије био предност у изборном предмету Скрипт језици и на мастеру?"},"options":[{"id":"А","name":"Примена рачунара II","text":"Python за рад са подацима у Примени рачунара, II разред (74 ч вежби).","pros":"Предмет се изводи на рачунарима у групама; Програмирање остаје у C++.","cons":"Програм Примене рачунара II још није анализиран; не зна се шта се скраћује.","sc":{"usk":3,"vi":3,"izv":2,"sad":2},"fx":[{"s":"PR2","h":40,"add":"Python за рад са подацима: основе језика, табеле, графикони, припрема података","cut":"Део постојећих тема (утврдити анализом)"}]},{"id":"Б","name":"Програмирање II","text":"Python као део Програмирања II (нпр. пројектни задаци).","pros":"Ученици у истом предмету виде два језика.","cons":"Слаби алгоритамску основу у C++; оптерећује најзахтевнији предмет.","sc":{"usk":2,"vi":3,"izv":2,"sad":1},"fx":[{"s":"PG2","h":30,"add":"Python у Програмирању II","cut":"Део алгоритамских задатака у C++"}]},{"id":"В","name":"Примена рачунара III","text":"Python се уводи у Примени рачунара, III разред.","pros":"Природно се везује за математику и ML у III разреду.","cons":"Касно; мање времена за ML.","sc":{"usk":2,"vi":2,"izv":2,"sad":2},"fx":[{"s":"PR3","h":10,"add":"Увод у Python","cut":"Информативне области примене"}]},{"id":"Г","name":"Програмске парадигме","text":"Python тек у IV разреду, у Програмским парадигмама.","pros":"Минимална промена у I–III разреду.","cons":"Прекасно за практичан ML.","sc":{"usk":1,"vi":1,"izv":3,"sad":3},"fx":[{"s":"PP","h":15,"add":"Увод у Python","cut":"Део логичког и функционалног програмирања"}]}],"rec":"А"},{"intl":["Јужна Кореја има посебан изборни предмет „Математика за ВИ“.","CBSE 843 има целину писмености у раду са подацима (статистика, матрице).","Џорџија уз ВИ низ препоручује напредну математику."],"id":"О4","level":"T","title":"Математика за ВИ и писменост у раду са подацима","context":"Вероватноћа и статистика, вектори и матрице и интуиција градијента су темељ ML. Примена рачунара I има 48 ч табеларних израчунавања и обраде података, а Примена рачунара III 40 ч рачунарске математике (у пракси Wolfram Mathematica).","fac":{"etf":"Вероватноћа и статистика у модулу РИИ само изборно (3 ЕСПБ); мастер ВИ је тражи као предзнање. Математика 3 (градијент) није у РИИ.","pmf":"Вероватноћа обавезна тек у 5. семестру; Математичка статистика и Матричне методе су изборне. Мастер почиње од регресије, оптимизације и статистичких основа."},"lead":["etf","pmf"],"asks":{"skola":"Да ли је прелазак са Mathematica на Python у Примени рачунара III изводљив? Која обука је потребна?","etf":"Који минимални ниво математике за ВИ очекујете од бруцоша? Да ли је ово важније од раног ML искуства?","pmf":"Исто питање; да ли би рана статистика и рад са матрицама помогли пре Вероватноће у 5. семестру?"},"options":[{"id":"А","name":"Python, усмерено ка ВИ","text":"I разред: табеле и обрада података → писменост у раду са подацима (дескриптивна статистика, визуелизација, линија тренда). III разред: рачунарска математика (40 ч) у Python-у: вектори и матрице, вероватноћа и статистика, регресија, градијентни спуст, Монте Карло.","pros":"Попуњава празнину у оба факултета; исти језик као ML део.","cons":"Наставници прелазе са Mathematica на Python; део симболичког рачуна се губи.","sc":{"usk":3,"vi":3,"izv":1,"sad":2},"fx":[{"s":"PR1","h":24,"add":"Писменост у раду са подацима","cut":"Део канцеларијских вештина"},{"s":"PR3","h":40,"add":"Математика за ВИ у Python-у","cut":"Mathematica као алат, део симболичког рачуна"}]},{"id":"Б","name":"Постојећи алат, усмерено ка ВИ","text":"Исте теме, али у постојећим алатима (табеле у I, Mathematica у III).","pros":"Најмање промена за наставнике.","cons":"Два окружења за математику и ML; мањи пренос знања.","sc":{"usk":2,"vi":2,"izv":3,"sad":3},"fx":[{"s":"PR1","h":24,"add":"Писменост у раду са подацима (табеле)","cut":"Део канцеларијских вештина"},{"s":"PR3","h":40,"add":"Математика за ВИ у постојећем алату","cut":"—"}]},{"id":"В","name":"Препустити Математици","text":"Само препорука за корелацију са предметом Математика.","pros":"Нема промене у стручним предметима.","cons":"Изван оквира предлога; нема гаранције да ће се остварити.","sc":{"usk":1,"vi":1,"izv":3,"sad":3},"fx":[]}],"rec":"А"},{"intl":["Баварска FOS: врсте учења, подаци за обуку и тест, матрица конфузије, преприлагођавање (~24 ч).","CBSE 843: регресија, kNN, k-means.","Петља: регресија, класификација, преприлагођавање, кластеровање."],"id":"О5","level":"T","title":"Где се изводи класично машинско учење","context":"Допуна за Програмирање II већ предвиђа ML пројекат у Python-у. Примена рачунара III има информативну тему о ВИ и ML.","fac":{"etf":"Машинско учење 1 и 2 су у модулу КИТ, не у РИИ. Студенти РИИ ML виде само у уводу предмета ВИ (7. семестар).","pmf":"ML тек на мастеру: линеарна и логистичка регресија, перцептрон, SVM, кластеровање, мере евалуације (матрица конфузије, прецизност, одзив)."},"lead":["skola","etf","pmf"],"asks":{"skola":"Да ли се аутори допуне за Програмирање II слажу да се ML пројекат премести, а да у Програмирању остану класични ВИ алгоритми?","etf":"Да ли практично ML искуство из гимназије има вредност за студенте РИИ, који ML немају обавезно?","pmf":"Које појмове из ML би било корисно да студенти мастера већ познају (евалуација, преприлагођавање)?"},"options":[{"id":"А","name":"Примена рачунара III","text":"Тема о ВИ и ML постаје практична: регресија, kNN, стабла одлучивања, евалуација, преприлагођавање, кластеровање.","pros":"Ослања се на Python и математику; Програмирање остаје алгоритамско.","cons":"Мање простора за остале области примене.","sc":{"usk":3,"vi":3,"izv":2,"sad":2},"fx":[{"s":"PR3","h":18,"add":"Практичан ML у Python-у","cut":"Информативне области (~6 ч) и стартап пројекат (~12 ч)"}]},{"id":"Б","name":"Програмирање II","text":"ML пројекат у Python-у у Програмирању II (као у садашњој допуни).","pros":"Допуна је већ разрађена; рано искуство.","cons":"Python у предмету који се ради у C++; нема статистике; одузима време алгоритмима.","sc":{"usk":2,"vi":2,"izv":2,"sad":1},"fx":[{"s":"PG2","h":25,"add":"ML пројекат у Python-у","cut":"Део алгоритамских тема"}]},{"id":"В","name":"Комбинација","text":"Програмирање II: појмовни увод у ML, kNN и стабло одлучивања у C++. Примена рачунара III: практичан ML у Python-у.","pros":"Рана интуиција + каснија пракса; алгоритми остају у C++.","cons":"Потребна координација да не дође до понављања.","sc":{"usk":3,"vi":3,"izv":2,"sad":2},"fx":[{"s":"PG2","h":8,"add":"Појмовни увод у ML, kNN и стабло одлучивања у C++","cut":"—"},{"s":"PR3","h":18,"add":"Практичан ML у Python-у","cut":"Информативне области и стартап пројекат"}]}],"rec":"В"},{"intl":["Баварска FOS обрађује перцептрон; курс Петље неуронске мреже на уводном нивоу.","У прегледаним средњошколским програмима нема мреже „од нуле“; то је корак више, ближи приступу ПМФ мастера."],"id":"О6","level":"T","title":"Неуронске мреже и Програмске парадигме","context":"Програмске парадигме (IV разред, 99 ч вежби) обухватају преглед парадигми, логичко и функционално програмирање и тему Савремена ВИ (курс на платформи Петља).","fac":{"etf":"Програмски језици обухватају функционалне и логичке језике; предмет ВИ обухвата логику, експертне системе и неуронске мреже.","pmf":"На мастеру се неуронске мреже имплементирају „од нуле“ у NumPy-ју (пропагација грешке уназад); Функционално програмирање је изборно."},"lead":["etf","pmf"],"asks":{"skola":"Колико часова логичког и функционалног програмирања треба задржати?","etf":"Који минимум функционалног и логичког програмирања очекујете због предмета Програмски језици?","pmf":"Да ли је мрежа „од нуле“ (перцептрон, вишеслојна мрежа) на средњошколском нивоу корисна припрема?"},"options":[{"id":"А","name":"Задржати","text":"Све теме остају; ВИ је једна тема (садашњи курс Петље).","pros":"Најмање промена; готови материјали.","cons":"Мреже само површно.","sc":{"usk":2,"vi":1,"izv":3,"sad":3},"fx":[{"s":"PP","h":15,"add":"Савремена ВИ (курс Петље)","cut":"—"}]},{"id":"Б","name":"Преусмерити","text":"Логичко програмирање као представљање знања и експертни систем; функционално као трансформација података; проширена ВИ тема: перцептрон и вишеслојна мрежа од нуле, мала мрежа у библиотеци, концепти CNN и великих језичких модела.","pros":"Задржава везу са ЕТФ; стварно искуство са мрежама.","cons":"Мање чистог функционалног програмирања; прилагођавање материјала.","sc":{"usk":3,"vi":3,"izv":2,"sad":2},"fx":[{"s":"PP","h":35,"add":"Проширена ВИ тема, мреже од нуле; Пролог као представљање знања","cut":"Део чисто функционалних и логичких вежби (~20 ч)"}]},{"id":"В","name":"Претежно ВИ","text":"Готово цео предмет посвећен ВИ.","pros":"Највише времена за ВИ.","cons":"Губе се парадигме које факултети очекују; одступање од циља предмета.","sc":{"usk":1,"vi":3,"izv":1,"sad":1},"fx":[{"s":"PP","h":70,"add":"ВИ и неуронске мреже","cut":"Већина логичког и функционалног програмирања"}]}],"rec":"Б"},{"intl":["CBSE 843 има завршни (capstone) пројекат; Баварска FOS развој ВИ система кроз пројекте (~32 ч); Баварска Fachschule међупредметни пројекат."],"id":"О7","level":"T","title":"Завршни ВИ пројекат","context":"Пројектни задаци постоје у готово свим предметима. За усмерење је важан један пројекат који повезује податке, модел и апликацију.","fac":{"etf":"Пројектни рад и матурски рад воде ка студентским пројектима; могућа менторска подршка.","pmf":"Исто; могућа менторска подршка."},"lead":["skola"],"asks":{"skola":"Да ли је могуће организовати заједнички пројекат три предмета и како би се оцењивао?","etf":"Да ли бисте учествовали као ментори или чланови комисије?","pmf":"Исто питање."},"options":[{"id":"А","name":"Веб програмирање","text":"Обучени модел се објављује као веб апликација или сервис.","pros":"Повезује модел са стварном употребом.","cons":"Само 66 ч; програм Веб програмирања још није анализиран.","sc":{"usk":2,"vi":2,"izv":2,"sad":2},"fx":[{"s":"WEB","h":20,"add":"Објављивање модела као веб сервиса","cut":"Део веб тема"}]},{"id":"Б","name":"Базе података","text":"Апликација над базом са ВИ функцијом (претрага по сличности, аномалије, text-to-SQL уз контролу).","pros":"Ослања се на разрађене допуне за Базе IV.","cons":"Модел остаје споредан.","sc":{"usk":2,"vi":2,"izv":3,"sad":2},"fx":[{"s":"BP4","h":20,"add":"Завршни пројекат са ВИ функцијом","cut":"Део тема База"}]},{"id":"В","name":"Међупредметни","text":"Заједнички пројекат База, Програмских парадигми и Веба у IV разреду, са могућношћу да прерасте у матурски рад.","pros":"Најцеловитији; природан пут ка матурском раду.","cons":"Координација три наставника и заједничко оцењивање.","sc":{"usk":3,"vi":3,"izv":1,"sad":2},"fx":[{"s":"BP4","h":10,"add":"Међупредметни пројекат","cut":"Део тема"},{"s":"PP","h":10,"add":"Међупредметни пројекат","cut":"Део тема"},{"s":"WEB","h":10,"add":"Међупредметни пројекат","cut":"Део тема"}]}],"rec":"В"},{"intl":["У прегледаним наставним програмима нисмо нашли конкретна правила о употреби генеративне ВИ у учењу програмирања; та одлука остаје школи."],"id":"О8","level":"P","title":"Употреба ВИ алата у учењу програмирања","context":"Наставник Програмирања I предлаже „ВИ ментора“ који никад не пише цео код. Остали предмети предвиђају ВИ као асистента уз обавезну проверу.","fac":{"etf":"Нема директног захтева; утиче на самосталност у Алгоритмима и програмирању (C) у првој години.","pmf":"Нема директног захтева; утиче на самосталност у Уводу у програмирање."},"lead":["skola"],"asks":{"skola":"Који алати и подешавања су прихватљиви (налози, приватност, трошкови)?","etf":"Да ли примећујете да бруцоши мање самостално програмирају због ВИ алата?","pmf":"Исто питање."},"options":[{"id":"А","name":"Забрана у I разреду","text":"У I разреду без генеративне ВИ за писање кода; ВИ од II разреда.","pros":"Прво самостално знање.","cons":"Ученици ВИ користе ван наставе без смерница.","sc":{"usk":2,"vi":1,"izv":3,"sad":3},"fx":[]},{"id":"Б","name":"Постепено","text":"I: само „ВИ ментор“ (објашњава, не пише решења); II: асистент уз евиденцију употребе; III–IV: слободније, уз одбрану решења.","pros":"Контролисано; учи одговорну употребу.","cons":"Потребна подешена окружења и јасна правила.","sc":{"usk":3,"vi":2,"izv":2,"sad":3},"fx":[]},{"id":"В","name":"Слободно","text":"Слободна употреба уз евиденцију од почетка.","pros":"Најближе стварној пракси.","cons":"Ризик да ученици не савладају основе.","sc":{"usk":1,"vi":2,"izv":3,"sad":3},"fx":[]}],"rec":"Б"},{"intl":["UNESCO оквир има етику ВИ као једну од четири области; AI4K12 друштвени утицај као пету „велику идеју“.","Баварска FOS и CBSE 843 етику обрађују унутар ВИ садржаја (халуцинације, пристрасност), а не као посебан предмет."],"id":"О9","level":"P","title":"Етика, безбедност и одговорна употреба","context":"Готово сваки документ понавља исте теме: халуцинације, приватност, пристрасност, навођење употребе ВИ.","fac":{"etf":"У анализираним програмима нема посебног захтева.","pmf":"На мастеру постоји изборни предмет Безбедност информација и ВИ."},"lead":["skola"],"asks":{"skola":"Која заједничка правила треба да важе у свим предметима (евиденција употребе, провера без ВИ, одбрана)?","etf":"Да ли је правна и етичка страна ВИ тема коју бисте желели да бруцоши већ познају?","pmf":"Исто питање."},"options":[{"id":"А","name":"У свим предметима","text":"Етика се обрађује у сваком предмету (садашње стање).","pros":"Стално подсећање.","cons":"Понављање; нема продубљивања.","sc":{"usk":2,"vi":1,"izv":3,"sad":3},"fx":[{"s":"PR1","h":2,"add":"Етика ВИ","cut":"—"},{"s":"PG2","h":2,"add":"Етика ВИ","cut":"—"},{"s":"OSM","h":2,"add":"Етика ВИ","cut":"—"},{"s":"PR3","h":2,"add":"Етика ВИ","cut":"—"},{"s":"BP3","h":2,"add":"Етика ВИ","cut":"—"},{"s":"BP4","h":2,"add":"Етика ВИ","cut":"—"},{"s":"PP","h":2,"add":"Етика ВИ","cut":"—"}]},{"id":"Б","name":"Спирално","text":"Увод у I разреду, продубљивање у III (Рачунарство и друштво: пристрасност, приватност, регулатива), примена у завршном пројекту; у осталим предметима само кратке, предметно специфичне напомене.","pros":"Мање понављања, више дубине.","cons":"Потребна координација.","sc":{"usk":2,"vi":2,"izv":2,"sad":3},"fx":[{"s":"PR1","h":6,"add":"ВИ писменост и етика","cut":"Део обраде докумената"},{"s":"PR3","h":6,"add":"Рачунарство и друштво: етика ВИ","cut":"—"}]}],"rec":"Б"}],"deps":{"О1":[],"О2":["О1"],"О3":["О1","О2"],"О4":["О3"],"О5":["О3","О4"],"О6":["О3"],"О7":["О5","О6"],"О8":[],"О9":[]},"rules":[{"when":{"О2":["В"],"О4":["А"]},"sev":"err","text":"Математика за ВИ у Python-у (О4-А) није могућа ако се Python не уводи (О2-В)."},{"when":{"О2":["В"],"О5":["А","В"]},"sev":"err","text":"Практичан ML у Python-у (О5) није могућ ако се Python не уводи (О2-В)."},{"when":{"О2":["В"]},"sev":"warn","text":"Без Python-а одлука О3 се не примењује; неуронске мреже само у C++ или кроз готове алате."},{"when":{"О2":["Б","Г"],"О3":["В","Г"]},"sev":"err","text":"Python се већ уводи у I разреду (О2), па касно увођење (О3-В или О3-Г) нема смисла."},{"when":{"О2":["Б"]},"sev":"warn","text":"Такмичења из програмирања и прва година ЕТФ и ПМФ (C) ослањају се на C/C++; C++ од II разреда мора да надокнади."},{"when":{"О2":["Г"]},"sev":"warn","text":"Два језика у I разреду; потребна пажљива подела садржаја између Програмирања и Примене рачунара."},{"when":{"О5":["А","В"],"О3":["Г"]},"sev":"err","text":"Практичан ML у III разреду (О5) захтева Python пре IV разреда (О3)."},{"when":{"О5":["Б"],"О3":["В","Г"]},"sev":"err","text":"ML пројекат у Програмирању II (О5-Б) захтева Python до II разреда (О3-А или О3-Б)."},{"when":{"О4":["А"],"О3":["Г"]},"sev":"err","text":"Математика у Python-у у III разреду (О4-А) захтева Python пре IV разреда."},{"when":{"О5":["Б"],"О3":["А"]},"sev":"warn","text":"Python се учи у Примени рачунара II истовремено са ML пројектом у Програмирању II; потребна усклађена динамика."},{"when":{"О4":["А"],"О3":["В"]},"sev":"warn","text":"Python, математика за ВИ и ML у истом предмету исте године (74 ч); веома збијено."},{"when":{"О5":["А","В"],"О3":["В"],"О4":["Б","В"]},"sev":"warn","text":"Python и практичан ML у истом предмету исте године; мало времена за праксу."},{"when":{"О6":["Б","В"],"О3":["Г"]},"sev":"warn","text":"Неуронске мреже „од нуле“ у години када се Python тек учи."},{"when":{"О1":["В"],"О3":["А","Б","В"]},"sev":"warn","text":"Модел „само IV разред“ (О1-В) није доследан увођењу Python-а у II или III разреду."},{"when":{"О1":["В"],"О5":["Б","В"]},"sev":"warn","text":"Модел „само IV разред“ (О1-В) није доследан ML садржајима у II разреду."},{"when":{"О4":["В"],"О5":["А","В"]},"sev":"warn","text":"Практичан ML без математичке основе у стручним предметима."},{"when":{"О6":["В"]},"sev":"warn","text":"Програмске парадигме губе логичко и функционално програмирање; потребна потврда ЕТФ и ПМФ."},{"when":{"О3":["А"]},"sev":"info","text":"Програм Примене рачунара II још није анализиран; скраћења треба утврдити."},{"when":{"О7":["А","В"]},"sev":"info","text":"Програм Веб програмирања још није анализиран."}],"scenarios":[{"id":"S1","name":"Минимални","tag":"Најмање промена, ВИ као допуна","picks":{"О1":"А","О2":"А","О3":"В","О4":"Б","О5":"А","О6":"А","О7":"Б","О8":"А","О9":"А"},"pros":["Готово без скраћивања постојећих тема","Не захтева прелазак наставника на нове алате","Може да почне одмах"],"cons":["Python и ML збијени у III разреду","Неуронске мреже само на нивоу концепта","Остаје понављање етике и провере кода"],"risk":"Мали ризик, мали ефекат: ученици добијају ВИ писменост, али не и заокружене основе ML."},{"id":"S2","name":"Кичма","tag":"Предлог радне верзије","picks":{"О1":"Б","О2":"А","О3":"А","О4":"А","О5":"В","О6":"Б","О7":"В","О8":"Б","О9":"Б"},"pros":["Јасна вертикала: подаци (I) → Python и алгоритми (II) → математика и ML (III) → мреже и пројекат (IV)","Попуњава празнине у оба факултета (статистика, матрице, Python)","C++ и алгоритми остају нетакнути"],"cons":["Прелазак са Mathematica на Python","Скраћење дела логичког и функционалног програмирања","Координација више наставника"],"risk":"Средњи ризик; главни услов је обука наставника Примене рачунара и Програмских парадигми."},{"id":"S3","name":"Интензивни","tag":"Највише ВИ у постојећем фонду","picks":{"О1":"Б","О2":"Г","О3":"Б","О4":"А","О5":"Б","О6":"В","О7":"В","О8":"В","О9":"Б"},"pros":["Највише времена за ML и мреже","Рано практично искуство (II разред)"],"cons":["Слаби C++ и алгоритамску основу у Програмирању II","Програмске парадигме губе свој циљ","Највише захтева од наставника"],"risk":"Висок ризик; одступање од циља предмета и могуће примедбе факултета."}],"pmf":[["ОАС Рачунарске науке (2021, 3 год., 180 ЕСПБ)","Нема предмета из ВИ ни ML. Увод у програмирање у C, ООП у C++. Python само у изборном предмету Скрипт језици (5. сем.). Вероватноћа обавезна у 5. сем.; Математичка статистика, Матричне методе и симулације, Нумеричке методе изборни у 5–6. сем.","Ученици који иду на ПМФ ВИ на основним студијама не срећу: све што гимназија да је једино ВИ искуство до мастера. Рана статистика и матрице помажу пре Вероватноће у 5. сем."],["МАС ВИ и машинско учење (2021, 2 год., 120 ЕСПБ), 1. сем.","Машинско учење и ВИ (линеарна и логистичка регресија, перцептрон, SVM, неуронске мреже, кластеровање, EM, скривени Марковљеви модели, мере евалуације; пракса у C/C++, Python, NumPy, scikit-learn); Алгоритми оптимизације у ML; Статистичке основе интелигентне обраде података.","Исти појмови као у практичном ML у III разреду, али на формалном нивоу. Гимназија даје интуицију и праксу, без дуплирања."],["МАС ВИ и МУ, 2–3. сем.","Вештачке неуронске мреже (имплементација „од нуле“ у NumPy/CuPy, CNN, RNN, аутоенкодери, GAN); Обрада великих скупова података; Учење поткрепљивањем; Софтверске платформе и језици за ML и ВИ; изборно NLP, обрада слике, фази системи и др.","Мрежа „од нуле“ у IV разреду (О6-Б) је добра припрема за овај приступ."]],"etf":[["Упис","Пријемни испит само из математике (60 бодова) + успех (40).","Математика остаје приоритет; ВИ садржаји не смеју да је потисну."],["I година (заједничка)","Математика 1 (линеарна алгебра), Математика 2, Основи електротехнике, Физика, Увод у рачунарство, Алгоритми и програмирање (C).","C/C++ основа из гимназије је добро усклађена."],["Модул РИИ, 3–4. сем.","Дискретна математика, ООП (C++), Структуре података, Програмски језици (Java, C#, функционални и логички). Изборно: Матрична израчунавања (Python), Теорија графова, Вероватноћа и статистика (3 ЕСПБ).","Вероватноћа и статистика само изборно, а мастер ВИ је захтева; гимназија може да попуни празнину."],["Модул РИИ, 7–8. сем.","Обавезни предмет ВИ (претрага, A*, минимакс, генетски алгоритми, CSP, логика, експертни системи, увод у ML, неуронске мреже). Изборно: Рачунарски вид и др.","Гимназија уводи исте појмове интуитивно и практично, без формалне обраде."],["ML на основним студијама","ML 1 и 2 у модулу КИТ, не у РИИ. Математика 3 (градијент) није у РИИ.","Практичан ML и интуиција градијента имају трајну вредност за РИИ."],["Мастер ВИ (1 год., 60 ЕСПБ)","Машинско учење, Математички методи за ML, Предобрада података, Дубоко учење. Предзнање: вероватноћа и статистика, теорија графова, линеарна алгебра.","Дубоко учење остаје факултету; гимназија даје темеље."]],"process":[{"name":"Први круг: појединачни ставови","text":"Свака страна попуњава образац за став о свакој одлуци и бира сценарио. Рок: ____."},{"name":"Збирни преглед","text":"Ставови се сабирају у матрицу одлука и страна. Одлуке око којих се сви слажу се затварају."},{"name":"Заједнички састанак","text":"Расправља се само о спорним одлукама и условима („прихватамо ако…“)."},{"name":"Заједнички документ","text":"Верзија 1.0 са усаглашеним опцијама и сатницама по предметима."}]};
+const LS = 'vi-usmerenje-stav-v03'; // isti ID-jevi odluka kao v0.3
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const D = Object.fromEntries(DATA.decisions.map(d => [d.id, d]));
+const P = Object.fromEntries(DATA.parties.map(p => [p.id, p]));
+const S = Object.fromEntries(DATA.subjects.map(s => [s.id, s]));
+const ROMAN = ['', 'I', 'II', 'III', 'IV'];
+const recPicks = Object.fromEntries(DATA.decisions.map(d => [d.id, d.rec]));
+
+// ---------- stanje ----------
+let resp = { v: DATA.version, name: '', party: '', role: '', picks: {}, scenario: '', comment: '' };
+try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s && s.picks) resp = Object.assign(resp, s); } catch (e) {}
+let sim = { ...DATA.scenarios[1].picks }, simSrc = 'S2';
+let env = { db: null, user: null, uid: null, downloads: null, canSeeAll: false };
+let imported = [];
+let saveTimer = null;
+function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(resp)); } catch (e) {} }
+function touch() { saveLocal(); updateProgress(); }
+
+// ---------- pomocne ----------
+const dots = n => `<span class="dots" aria-label="${n} од 3">${[1, 2, 3].map(i => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>`;
+const lvlName = id => DATA.levels.find(l => l.id === id).name;
+const optOf = (did, oid) => D[did].options.find(o => o.id === oid);
+function warningsFor(picks) {
+  return DATA.rules.filter(r => Object.entries(r.when).every(([k, v]) => v.includes(picks[k])));
+}
+function hoursFor(picks) {
+  const items = [];
+  DATA.base.forEach(b => { if (picks['О1'] !== 'В' || S[b.s].g === 4) items.push({ ...b, src: 'Постојеће допуне', base: true }); });
+  DATA.decisions.forEach(d => { const o = optOf(d.id, picks[d.id]); (o?.fx || []).forEach(f => items.push({ ...f, src: d.id + '-' + o.id })); });
+  return items;
+}
+function critFor(picks) {
+  return DATA.criteria.map(c => { const v = DATA.decisions.map(d => optOf(d.id, picks[d.id])?.sc[c.id]).filter(x => x); return { ...c, v: v.reduce((a, b) => a + b, 0) / v.length }; });
+}
+
+// ---------- zaglavlje i navigacija ----------
+const VIEWS = [['pregled', 'Преглед'], ['odluke', 'Одлуке'], ['scenariji', 'Сценарији'], ['fakulteti', 'Факултети'], ['stav', 'Мој став'], ['zbir', 'Збир']];
+$('#eb').textContent = `Радни нацрт ${DATA.version} · ${DATA.date}`;
+$('#ttl').textContent = DATA.title;
+$('#subt').textContent = DATA.subtitle;
+$('#nav').innerHTML = VIEWS.map(([id, n]) => `<a href="#${id}" data-v="${id}">${n}</a>`).join('');
+function route() {
+  const h = (location.hash || '#pregled').slice(1);
+  const v = VIEWS.some(x => x[0] === h) ? h : 'pregled';
+  VIEWS.forEach(([id]) => { $('#v-' + id).hidden = id !== v; });
+  document.querySelectorAll('#nav a').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  if (v === 'stav') renderStav();
+  if (v === 'zbir') renderZbir();
+  if (v === 'scenariji') renderSimOut();
+}
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+
+// ---------- PREGLED ----------
+function renderPregled() {
+  const byLvl = l => DATA.decisions.filter(d => d.level === l.id);
+  $('#v-pregled').innerHTML = `
+  <div>
+    <p class="lead">Документ не нуди готов програм. Издваја одлуке које треба донети да би се постојећи програм усмерио ка вештачкој интелигенцији, даје опције са предностима и манама и показује како се опције слажу у сценарије. Наставници гимназије, ЕТФ и ПМФ дају став о свакој одлуци; ставови се сабирају и на заједничком састанку се расправља само оно око чега нема сагласности.</p>
+    <p class="note">Предлози радне верзије и процене опција по критеријумима су полазиште за дискусију, не став ниједне институције.</p>
+  </div>
+  <div><h2>На основу чега је документ израђен</h2>
+    <p>Документ се заснива на важећем плану наставе и учења, на предлозима наставника стручних предмета Гимназије „Бора Станковић“ у Нишу и на програмима ЕТФ и ПМФ у Нишу и примерима из других земаља. ${esc(DATA.sourcesNote)}</p>
+    <div class="src">${DATA.sources.map(g => `<div><h3>${esc(g.group)}</h3><ul>${g.items.map(i => `<li>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>` : esc(i.name)} <span class="u">— ${esc(i.use)}</span></li>`).join('')}</ul></div>`).join('')}</div>
+  </div>
+  <div><h2>Шта није предмет одлучивања</h2><ul class="plain">${DATA.fixed.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>
+  <div><h2>Мапа одлука</h2>
+    <p>Одлуке су сложене по нивоима. Стратешка се решава прва; структурне зависе од ње и једна од друге; педагошке се могу решавати независно.</p>
+    <div class="map">${DATA.levels.map(l => `<div class="col"><div>${esc(l.name)} · ${esc(l.text)}</div>${byLvl(l).map(d => `<a class="chip" href="#odluke" data-jump="${d.id}"><b>${d.id}</b><span>${esc(d.title)}<small>${DATA.deps[d.id].length ? 'зависи од ' + DATA.deps[d.id].join(', ') : 'независна'} · предлог: ${d.rec}</small></span></a>`).join('')}</div>`).join('')}</div>
+  </div>
+  <div><h2>Како се даје став</h2>
+    <ol class="steps">
+      <li><div>У делу <a href="#stav">Мој став</a> упишите име и изаберите страну коју представљате.</div></li>
+      <li><div>У делу <a href="#odluke">Одлуке</a> за сваку одлуку кликните на опцију коју подржавате и, по потреби, упишите услов, црвену линију и коментар. Испод сваке одлуке је питање намењено баш вашој страни.</div></li>
+      <li><div>У делу <a href="#scenariji">Сценарији</a> погледајте како се ваш избор слаже у целину: сатнице, скраћења и упозорења о зависностима.</div></li>
+      <li><div>Вратите се на <a href="#stav">Мој став</a>, изаберите сценарио који подржавате и пошаљите или сачувајте одговор.</div></li>
+    </ol>
+  </div>
+  <div><h2>Процес усаглашавања</h2><ol class="steps">${DATA.process.map(p => `<li><div><h3>${esc(p.name)}</h3><p class="note" style="margin:0">${esc(p.text)}</p></div></li>`).join('')}</ol></div>
+  <div><h2>Критеријуми за оцену опција</h2><p>Свака опција је процењена по истим критеријумима (1–3 тачке, више је боље):</p>
+    <ul class="plain">${DATA.criteria.map(c => `<li><b>${esc(c.name)}</b> — ${esc(c.hint)}</li>`).join('')}</ul></div>`;
+}
+
+// ---------- ODLUKE ----------
+function renderOdluke() {
+  const el = $('#v-odluke');
+  el.innerHTML = `<div><p class="lead">Девет одлука, сложених по нивоима. Кликом на опцију бележите свој став; упис се чува у овом прегледачу док не пошаљете одговор.</p><div class="progress" id="prog"></div></div>` +
+    DATA.levels.map(l => DATA.decisions.filter(d => d.level === l.id).map(decHTML).join('')).join('');
+  el.addEventListener('change', e => {
+    const t = e.target, did = t.closest('[data-dec]')?.dataset.dec; if (!did) return;
+    resp.picks[did] = resp.picks[did] || {};
+    if (t.type === 'radio') { resp.picks[did].o = t.value; el.querySelectorAll(`[data-dec="${did}"] .opt`).forEach(o => o.classList.toggle('on', o.dataset.o === t.value)); }
+    touch();
+  });
+  el.addEventListener('input', e => {
+    const t = e.target, did = t.closest('[data-dec]')?.dataset.dec; if (!did || !t.dataset.k) return;
+    resp.picks[did] = resp.picks[did] || {}; resp.picks[did][t.dataset.k] = t.value; touch();
+  });
+  updateProgress();
+}
+function decHTML(d) {
+  const mine = resp.picks[d.id] || {};
+  const party = resp.party;
+  return `<article class="dec" id="dec-${d.id}" data-dec="${d.id}">
+    <div class="dec-head"><span class="id">${d.id}</span><h2>${esc(d.title)}</h2><span class="tag lvl">${esc(lvlName(d.level))}</span>${DATA.deps[d.id].length ? `<span class="tag lvl">зависи од ${DATA.deps[d.id].join(', ')}</span>` : ''}</div>
+    <p>${esc(d.context)}</p>
+    <div class="fac"><div><b>ЕТФ:</b> ${esc(d.fac.etf)}</div><div><b>ПМФ:</b> ${esc(d.fac.pmf)}</div></div>
+    ${d.intl ? `<div class="intl"><b>Други програми:</b><ul>${d.intl.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    <div class="opts" role="radiogroup" aria-label="${esc(d.title)}">${d.options.map(o => `
+      <label class="opt${mine.o === o.id ? ' on' : ''}" data-o="${o.id}">
+        <input type="radio" name="r-${d.id}" value="${o.id}" ${mine.o === o.id ? 'checked' : ''}>
+        <div class="oh"><span class="L">${o.id}</span><span class="nm">${esc(o.name)}</span>${d.rec === o.id ? '<span class="tag rec">предлог</span>' : ''}</div>
+        <p>${esc(o.text)}</p>
+        <div class="pc"><span class="p">${esc(o.pros)}</span><span class="c">${esc(o.cons)}</span></div>
+        <div class="sc">${DATA.criteria.map(c => `<span>${esc(c.name)}</span>${dots(o.sc[c.id])}`).join('')}</div>
+      </label>`).join('')}
+      <label class="opt${mine.o === '0' ? ' on' : ''}" data-o="0"><input type="radio" name="r-${d.id}" value="0" ${mine.o === '0' ? 'checked' : ''}><div class="oh"><span class="L">—</span><span class="nm">Без става / друго</span></div><p>Образложите у коментару.</p></label>
+    </div>
+    <div class="asks">${DATA.parties.map(p => `<div class="${p.id === party ? 'me ask' : ''}"><b>Питање за ${esc(p.short)}:</b> ${esc(d.asks[p.id])}</div>`).join('')}</div>
+    <div class="stance">
+      <label class="f">Прихватамо ако…<textarea id="c-${d.id}" data-k="cond">${esc(mine.cond)}</textarea></label>
+      <label class="f">Не прихватамо (црвена линија)<textarea id="r-${d.id}" data-k="red">${esc(mine.red)}</textarea></label>
+      <label class="f">Коментар / одговор на питање<textarea id="n-${d.id}" data-k="note">${esc(mine.note)}</textarea></label>
+    </div>
+  </article>`;
+}
+function updateProgress() {
+  const n = DATA.decisions.filter(d => resp.picks[d.id]?.o).length;
+  const t = `Став унет за ${n} од ${DATA.decisions.length} одлука` + (resp.party ? ` · ${P[resp.party].short}` : ' · страна није изабрана');
+  const p = $('#prog'); if (p) p.textContent = t;
+}
+
+// ---------- SCENARIJI ----------
+function renderScenariji() {
+  const el = $('#v-scenariji');
+  el.innerHTML = `
+  <div><p class="lead">Три сценарија су готови пакети одлука. Изаберите један као полазиште и померите појединачне одлуке; страница одмах показује последице.</p></div>
+  <div class="sccards">${DATA.scenarios.map(s => `<div class="scc" data-s="${s.id}">
+    <div class="row" style="justify-content:space-between"><h3>${esc(s.name)}</h3><span class="tag">${esc(s.tag)}</span></div>
+    <div class="pk">${DATA.decisions.map(d => d.id + s.picks[d.id]).join(' ')}</div>
+    <div class="pc">${s.pros.map(x => `<span class="p">${esc(x)}</span>`).join('')}${s.cons.map(x => `<span class="c">${esc(x)}</span>`).join('')}</div>
+    <p class="note" style="margin:0">${esc(s.risk)}</p>
+    <div><button class="ghost" data-load="${s.id}">Учитај у симулатор</button></div></div>`).join('')}</div>
+  <div class="simgrid">
+    <div><h2>Симулатор</h2>
+      <div class="row" style="margin-bottom:8px"><span class="note">Полазиште:</span><span class="tag" id="simsrc"></span><button class="ghost" data-load="mine">Учитај мој став</button></div>
+      <div id="simrows">${DATA.decisions.map(d => `<div class="simrow"><div class="t"><b>${d.id}</b>${esc(d.title)}</div><div class="seg" data-d="${d.id}">${d.options.map(o => `<button type="button" data-o="${o.id}" title="${esc(o.name)}">${o.id} · ${esc(o.name)}</button>`).join('')}</div></div>`).join('')}</div>
+    </div>
+    <div style="display:grid;gap:20px;min-width:0">
+      <div><h3>Зависности</h3><div id="simwarn" style="display:grid;gap:6px"></div></div>
+      <div><h3>Профил по критеријумима</h3><div class="crit" id="simcrit"></div><p class="note" style="margin-top:6px">Просек процена изабраних опција (1–3).</p></div>
+      <div><h3>Часови са ВИ садржајем по разредима</h3><div class="bars" id="simbars"></div>
+        <div class="legend" style="margin-top:8px"><span><i class="l1"></i>постојеће допуне</span><span><i></i>изабране опције</span></div></div>
+    </div>
+  </div>
+  <div><h2>Прерасподела по предметима</h2><p class="note">Оквирни часови који се у оквиру постојећег фонда предмета преусмеравају ка ВИ садржајима.</p><div class="tbl" id="simtbl"></div></div>`;
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.load) {
+      if (b.dataset.load === 'mine') { sim = { ...recPicks }; DATA.decisions.forEach(d => { const o = resp.picks[d.id]?.o; if (o && o !== '0') sim[d.id] = o; }); simSrc = 'Мој став'; }
+      else { sim = { ...DATA.scenarios.find(s => s.id === b.dataset.load).picks }; simSrc = b.dataset.load; }
+      renderSimOut(); return;
+    }
+    const seg = b.closest('.seg'); if (seg) { sim[seg.dataset.d] = b.dataset.o; simSrc = 'измењено'; renderSimOut(); }
+  });
+}
+function renderSimOut() {
+  const match = DATA.scenarios.find(s => DATA.decisions.every(d => s.picks[d.id] === sim[d.id]));
+  if (match) simSrc = match.id;
+  const sName = match ? `${match.name}` : simSrc;
+  $('#simsrc').textContent = sName;
+  document.querySelectorAll('.scc').forEach(c => c.classList.toggle('on', match && c.dataset.s === match.id));
+  document.querySelectorAll('#simrows .seg').forEach(seg => seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', sim[seg.dataset.d] === b.dataset.o)));
+  const w = warningsFor(sim);
+  const itemsW = hoursFor(sim);
+  DATA.subjects.forEach(su => { const h = itemsW.filter(i => i.s === su.id).reduce((a, i) => a + i.h, 0); if (h > su.fund) w.unshift({ sev: 'err', text: `${su.name} (${ROMAN[su.g]}): изабране опције траже ${h} ч, а фонд је ${su.fund} ч.` }); });
+  const lab = { err: 'Сукоб', warn: 'Пажња', info: 'Напомена' };
+  $('#simwarn').innerHTML = w.length ? w.map(r => `<div class="msg ${r.sev}"><b>${lab[r.sev]}</b><span>${esc(r.text)}</span></div>`).join('') : `<div class="msg ok"><b>Доследно</b><span>Изабране опције нису у сукобу.</span></div>`;
+  $('#simcrit').innerHTML = critFor(sim).map(c => `<div><span>${esc(c.name)}</span><span class="track"><i style="width:${(c.v / 3 * 100).toFixed(0)}%"></i></span><span class="v">${c.v.toFixed(1)}</span></div>`).join('');
+  const items = hoursFor(sim);
+  const grades = [1, 2, 3, 4].map(g => {
+    const fund = DATA.subjects.filter(s => s.g === g).reduce((a, s) => a + s.fund, 0);
+    const b = items.filter(i => i.base && S[i.s].g === g).reduce((a, i) => a + i.h, 0);
+    const o = items.filter(i => !i.base && S[i.s].g === g).reduce((a, i) => a + i.h, 0);
+    return { g, fund, b, o };
+  });
+  const tot = grades.reduce((a, x) => a + x.b + x.o, 0), fundAll = grades.reduce((a, x) => a + x.fund, 0);
+  $('#simbars').innerHTML = grades.map(x => `<div class="bar"><span>${ROMAN[x.g]} разред</span><span class="track" title="${x.b + x.o} од ${x.fund} ч"><i class="b1" style="width:${x.b / x.fund * 100}%"></i><i class="b2" style="width:${x.o / x.fund * 100}%"></i></span><span class="v">${x.b + x.o} / ${x.fund} ч</span></div>`).join('') +
+    `<div class="bar"><b>Укупно</b><span class="note">${(tot / fundAll * 100).toFixed(0)}% стручног фонда</span><span class="v"><b>${tot} / ${fundAll} ч</b></span></div>`;
+  const rows = DATA.subjects.map(s => {
+    const its = items.filter(i => i.s === s.id); if (!its.length) return '';
+    const h = its.reduce((a, i) => a + i.h, 0);
+    return `<tr><td>${ROMAN[s.g]}</td><td>${esc(s.name)}</td><td class="n">${s.fund}</td><td class="n">${h}</td><td>${its.map(i => `${esc(i.add)} <span class="note">(${i.src}, ~${i.h} ч)</span>`).join('<br>')}</td><td>${its.filter(i => i.cut && i.cut !== '—').map(i => esc(i.cut)).join('<br>') || '—'}</td></tr>`;
+  }).join('');
+  $('#simtbl').innerHTML = `<table><thead><tr><th>Раз.</th><th>Предмет</th><th>Фонд</th><th>ВИ ч</th><th>Додаје се / преуређује</th><th>Скраћује се</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+// ---------- FAKULTETI ----------
+function renderFakulteti() {
+  const t = (rows, h) => `<div class="tbl"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('#v-fakulteti').innerHTML = `
+  <div><p class="lead">Сажетак делова програма ЕТФ и ПМФ у Нишу који су важни за ВИ усмерење. Колеге са факултета молимо да потврде или исправе наводе.</p></div>
+  <div><h2>Електронски факултет — ОАС Електротехника и рачунарство (акредитација 2026) и мастер ВИ</h2>${t(DATA.etf, ['Област', 'Програм', 'Последица за гимназију'])}
+  <p class="note" style="margin-top:8px">Распоред предмета модула РИИ по акредитацији 2026 није објављен; коришћен је распоред по акредитацији 2019.</p></div>
+  <div><h2>Природно-математички факултет — Рачунарске науке (акредитација 2021), само предмети везани за ВИ</h2>${t(DATA.pmf, ['Програм', 'Предмети везани за ВИ', 'Последица за гимназију'])}</div>
+  <div><h2>Шта следи за гимназију</h2><ul class="plain">
+    <li>Ниједан факултет не уводи ВИ рано: ЕТФ у 7. семестру модула РИИ, ПМФ тек на мастеру. Гимназија не дуплира факултетско градиво ако гради интуицију и праксу.</li>
+    <li>На оба факултета вероватноћа и статистика долазе касно или су изборне, а мастер програми их подразумевају. Математика за ВИ (О4) је празнина коју гимназија може да попуни.</li>
+    <li>Python је на оба факултета језик за ВИ и ML, али се на основним студијама не учи обавезно. Python из гимназије (О3) је предност; C/C++ основа је важна за прву годину (и ЕТФ и ПМФ почињу у C-у).</li>
+    <li>ПМФ мастер ради неуронске мреже „од нуле“ у NumPy-ју; мрежа од нуле у IV разреду (О6-Б) је добра припрема.</li></ul></div>`;
+}
+
+// ---------- MOJ STAV ----------
+function renderStav() {
+  const el = $('#v-stav');
+  const n = DATA.decisions.filter(d => resp.picks[d.id]?.o).length;
+  el.innerHTML = `
+  <div><h2>Ко даје став</h2>
+    <div class="stance">
+      <label class="f">Име и презиме<input type="text" id="f-name" value="${esc(resp.name)}" autocomplete="name"></label>
+      <label class="f">Страна<select id="f-party"><option value="">— изаберите —</option>${DATA.parties.map(p => `<option value="${p.id}" ${resp.party === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}<option value="other" ${resp.party === 'other' ? 'selected' : ''}>Друго</option></select></label>
+      <label class="f">Функција / предмет<input type="text" id="f-role" value="${esc(resp.role)}"></label>
+    </div></div>
+  <div><h2>Ваш избор по одлукама</h2><p class="progress">Став унет за ${n} од ${DATA.decisions.length} одлука</p>
+    <div class="tbl"><table><thead><tr><th>Одлука</th><th>Опција</th><th>Услов / црвена линија</th></tr></thead><tbody>${DATA.decisions.map(d => {
+      const m = resp.picks[d.id] || {}; const o = m.o && m.o !== '0' ? optOf(d.id, m.o) : null;
+      return `<tr><td><a href="#odluke" data-jump="${d.id}">${d.id}</a> ${esc(d.title)}</td><td>${o ? `<b>${o.id}</b> ${esc(o.name)}` : m.o === '0' ? 'без става' : '<span class="pill none">није унето</span>'}</td><td>${[m.cond && 'Ако: ' + esc(m.cond), m.red && 'Не: ' + esc(m.red)].filter(Boolean).join('<br>') || '—'}</td></tr>`;
+    }).join('')}</tbody></table></div></div>
+  <div><h2>Сценарио који подржавате</h2>
+    <div class="row">${DATA.scenarios.map(s => `<label class="opt${resp.scenario === s.id ? ' on' : ''}" style="flex:1 1 200px"><input type="radio" name="f-sc" value="${s.id}" ${resp.scenario === s.id ? 'checked' : ''}><div class="oh"><span class="nm">${esc(s.name)}</span></div><p>${esc(s.tag)}</p></label>`).join('')}
+      <label class="opt${resp.scenario === 'mix' ? ' on' : ''}" style="flex:1 1 200px"><input type="radio" name="f-sc" value="mix" ${resp.scenario === 'mix' ? 'checked' : ''}><div class="oh"><span class="nm">Мој избор по одлукама</span></div><p>Ниједан сценарио у целини.</p></label></div></div>
+  <div><label class="f">Општи коментар<textarea id="f-comment" style="min-height:90px">${esc(resp.comment)}</textarea></label></div>
+  <div style="display:grid;gap:10px">
+    <div class="row">
+      <button id="b-send" ${env.db ? '' : 'hidden'}>Пошаљи став</button>
+      <button class="ghost" id="b-file">Сачувај као фајл</button>
+      <button class="ghost" id="b-copy">Копирај као текст</button>
+    </div>
+    <div class="status" id="st"></div>
+    <p class="note">${env.db ? 'Став се шаље у заједнички збир и можете га мењати док траје први круг. ' : 'Пошаљите сачувани фајл координатору консултација мејлом. '}Док не пошаљете, унос се чува само у овом прегледачу.</p>
+  </div>`;
+  $('#f-name').oninput = e => { resp.name = e.target.value; touch(); };
+  $('#f-role').oninput = e => { resp.role = e.target.value; touch(); };
+  $('#f-party').onchange = e => { resp.party = e.target.value; touch(); renderOdluke(); };
+  $('#f-comment').oninput = e => { resp.comment = e.target.value; touch(); };
+  el.querySelectorAll('input[name=f-sc]').forEach(r => r.onchange = () => { resp.scenario = r.value; touch(); el.querySelectorAll('input[name=f-sc]').forEach(x => x.closest('.opt').classList.toggle('on', x.checked)); });
+  $('#b-copy').onclick = copyText;
+  $('#b-file').onclick = saveFile;
+  if (env.db) $('#b-send').onclick = sendDb;
+}
+const st = (t, cls = 'info') => { const s = $('#st'); if (s) s.innerHTML = `<div class="msg ${cls}"><span>${esc(t)}</span></div>`; };
+function validate() {
+  if (!resp.name.trim() || !resp.party) { st('Упишите име и изаберите страну пре слања.', 'warn'); return false; }
+  return true;
+}
+function asText(r) {
+  const L = [`Став — ${DATA.title} (нацрт ${DATA.version})`, `${r.name} · ${P[r.party]?.name || 'Друго'} · ${r.role}`, ''];
+  DATA.decisions.forEach(d => { const m = r.picks[d.id] || {}; const o = m.o && m.o !== '0' ? optOf(d.id, m.o) : null;
+    L.push(`${d.id} ${d.title}: ${o ? o.id + ' (' + o.name + ')' : m.o === '0' ? 'без става' : 'није унето'}`);
+    if (m.cond) L.push('   Прихватамо ако: ' + m.cond); if (m.red) L.push('   Не прихватамо: ' + m.red); if (m.note) L.push('   Коментар: ' + m.note); });
+  const sc = DATA.scenarios.find(s => s.id === r.scenario);
+  L.push('', 'Сценарио: ' + (sc ? sc.name : r.scenario === 'mix' ? 'мој избор по одлукама' : 'није изабран'));
+  if (r.comment) L.push('Општи коментар: ' + r.comment);
+  return L.join('\n');
+}
+async function copyText() {
+  const t = asText(resp);
+  try { await navigator.clipboard.writeText(t); st('Текст је копиран. Налепите га у мејл координатору.', 'ok'); }
+  catch (e) { st('Копирање није успело. Текст је испод; означите га и копирајте ручно.', 'warn'); $('#st').insertAdjacentHTML('beforeend', `<textarea style="min-height:200px;margin-top:8px" readonly>${esc(t)}</textarea>`); }
+}
+function fileName() { return 'stav-' + (resp.party || 'x') + '-' + (resp.name || 'bez-imena').trim().toLowerCase().replace(/\s+/g, '-').slice(0, 40) + '.json'; }
+async function saveFile() {
+  if (!validate()) return;
+  const data = JSON.stringify({ ...resp, ts: new Date().toISOString() }, null, 1);
+  if (env.downloads) {
+    try { await env.downloads.save({ filename: fileName(), data }); st('Фајл је сачуван. Пошаљите га координатору.', 'ok'); } catch (e) { st('Чување је отказано или није успело. Можете копирати текст.', 'warn'); }
+    return;
+  }
+  if (!window.claude) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = fileName(); document.body.append(a); a.click(); a.remove();
+    st('Фајл је сачуван у фасциклу за преузимања. Пошаљите га координатору.', 'ok'); return;
+  }
+  st('Чување фајла овде није доступно. Употребите „Копирај као текст“.', 'warn');
+}
+async function sendDb() {
+  if (!validate()) return;
+  try { await env.db.doc('responses/' + env.uid).set({ ...resp, ts: new Date().toISOString() }); st('Став је послат. Можете га мењати и послати поново.', 'ok'); }
+  catch (e) { st('Слање није успело (' + (e.code || e.message || 'грешка') + '). Сачувајте фајл и пошаљите га мејлом.', 'err'); }
+}
+
+// ---------- ZBIR ----------
+let dbRows = [];
+function allRows() { const m = new Map(); [...dbRows, ...imported].forEach(r => m.set((r.party || '') + '|' + (r.name || '').trim().toLowerCase(), r)); return [...m.values()]; }
+function renderZbir() {
+  const rows = allRows();
+  const parties = [...DATA.parties, { id: 'other', short: 'Друго' }];
+  const cell = (d, pid) => { const rs = rows.filter(r => r.party === pid && r.picks?.[d.id]?.o); if (!rs.length) return '<span class="note">—</span>';
+    const c = {}; rs.forEach(r => { const o = r.picks[d.id].o === '0' ? '—' : r.picks[d.id].o; c[o] = (c[o] || 0) + 1; });
+    return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([o, n]) => `<b>${o}</b>×${n}`).join(' '); };
+  const status = d => { const os = rows.map(r => r.picks?.[d.id]?.o).filter(o => o && o !== '0'); if (!os.length) return '<span class="pill none">нема ставова</span>';
+    const u = new Set(os); return u.size === 1 ? `<span class="pill ok">сагласност: ${[...u][0]}</span>` : '<span class="pill warn">спорно</span>'; };
+  const cond = d => rows.flatMap(r => { const m = r.picks?.[d.id] || {}; const who = `${r.name} (${P[r.party]?.short || 'Друго'})`;
+    return [m.cond && `<div><b>Ако</b> — ${esc(m.cond)} <span class="note">${esc(who)}</span></div>`, m.red && `<div><b>Не</b> — ${esc(m.red)} <span class="note">${esc(who)}</span></div>`, m.note && `<div>${esc(m.note)} <span class="note">${esc(who)}</span></div>`].filter(Boolean); }).join('');
+  const usedParties = parties.filter(p => p.id !== 'other' || rows.some(r => r.party === 'other'));
+  $('#v-zbir').innerHTML = `
+  <div><p class="lead">Збирни преглед ставова: одлуке у редовима, стране у колонама. Користи га координатор после првог круга.</p>
+    <p class="note">${env.db ? (env.canSeeAll ? 'Приказани су ставови послати преко ове странице и увезени фајлови.' : 'Ставове других учесника види само координатор. Овде можете увести фајлове ставова.') : 'Увезите фајлове ставова које су учесници послали мејлом.'}</p></div>
+  <div class="row"><label class="f" style="flex:1 1 260px">Увези фајлове ставова (.json)<input type="file" id="imp" accept=".json,application/json" multiple></label><span class="status">Учесника: <b>${rows.length}</b></span></div>
+  <div class="status" id="impst"></div>
+  <div class="tbl"><table><thead><tr><th>Одлука</th>${usedParties.map(p => `<th>${esc(p.short)}</th>`).join('')}<th>Стање</th></tr></thead><tbody>${DATA.decisions.map(d => `<tr><td><b>${d.id}</b> ${esc(d.title)}</td>${usedParties.map(p => `<td>${cell(d, p.id)}</td>`).join('')}<td>${status(d)}</td></tr>`).join('')}
+    <tr><td><b>Сценарио</b></td>${usedParties.map(p => { const c = {}; rows.filter(r => r.party === p.id && r.scenario).forEach(r => { const n = DATA.scenarios.find(s => s.id === r.scenario)?.name || 'мешовито'; c[n] = (c[n] || 0) + 1; }); return `<td>${Object.entries(c).map(([k, v]) => `${esc(k)}×${v}`).join('<br>') || '<span class="note">—</span>'}</td>`; }).join('')}<td></td></tr></tbody></table></div>
+  <div><h2>Услови, црвене линије и коментари</h2>${DATA.decisions.map(d => { const c = cond(d); return c ? `<div style="margin-bottom:14px"><h3>${d.id} ${esc(d.title)}</h3><div class="summary">${c}</div></div>` : ''; }).join('') || '<p class="note">Још нема унетих услова ни коментара.</p>'}</div>
+  <div><h2>Учесници</h2>${rows.length ? `<ul class="plain">${rows.map(r => `<li>${esc(r.name)} — ${esc(P[r.party]?.name || 'Друго')}${r.role ? ', ' + esc(r.role) : ''}${r.comment ? `<div class="note">${esc(r.comment)}</div>` : ''}</li>`).join('')}</ul>` : '<p class="note">Још нема ставова. Када учесници пошаљу ставове, овде ће се појавити табела.</p>'}</div>`;
+  $('#imp').onchange = async e => {
+    let ok = 0, bad = 0;
+    for (const f of e.target.files) { try { const r = JSON.parse(await f.text()); if (r && r.picks && r.party !== undefined) { imported.push(r); ok++; } else bad++; } catch (x) { bad++; } }
+    renderZbir(); $('#impst').innerHTML = `<div class="msg ${bad ? 'warn' : 'ok'}"><span>Увезено: ${ok}${bad ? ', неисправних фајлова: ' + bad : ''}.</span></div>`;
+  };
+}
+
+// ---------- skok na odluku ----------
+document.addEventListener('click', e => { const a = e.target.closest('[data-jump]'); if (!a) return; e.preventDefault(); location.hash = 'odluke'; setTimeout(() => document.getElementById('dec-' + a.dataset.jump)?.scrollIntoView({ block: 'start' }), 30); });
+
+// ---------- start ----------
+renderPregled(); renderOdluke(); renderScenariji(); renderFakulteti(); route();
+
+(async () => {
+  if (!window.claude?.use) return;
+  try {
+    const [db, user, dl] = await Promise.all([claude.use('db'), claude.use('user'), claude.use('downloads')]);
+    env.downloads = dl;
+    if (db && user) {
+      env.uid = await user.id(); env.user = user;
+      if (env.uid) {
+        env.db = db; env.canSeeAll = (await user.isOwner?.()) || (await user.canEdit?.()) || false;
+        try { const me = await db.doc('responses/' + env.uid).get(); const d = me?.data ? me.data() : me; if (d && d.picks && !Object.keys(resp.picks).length) { resp = Object.assign(resp, d); saveLocal(); renderOdluke(); } } catch (e) {}
+        if (env.canSeeAll) { try { db.collection('responses').onSnapshot(s => { dbRows = (s.docs || []).map(x => x.data ? x.data() : x); if (location.hash === '#zbir') renderZbir(); }, () => {}); } catch (e) {} }
+      }
+    }
+  } catch (e) {}
+  if (location.hash === '#stav') renderStav();
+})();
+</script>
+</body></html>
